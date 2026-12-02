@@ -568,3 +568,89 @@ async def test_prepare_export_dir_specpath(tmp_path):
 
     assert job.outdir is outdir
     assert await outdir.a_exists()
+
+
+@pytest.mark.forked
+def test_check_cached_input_var_with_percent(caplog, pipen):
+    class VarInputProc(FileInputProcToDiff):
+        input = "in:var"
+
+    proc1 = Proc.from_proc(VarInputProc, input_data=["50%"])
+    proc2 = Proc.from_proc(VarInputProc, name="proc1", input_data=["60%"])
+    pipen.set_starts(proc1).run()
+
+    caplog.clear()
+    pipen.set_starts(proc2).run()
+    assert "Not cached (input in:var is different)" in caplog.text
+    assert "// -50%" in caplog.text
+    assert "// +60%" in caplog.text
+    assert "Failed to format log message" not in caplog.text
+
+
+async def test_check_cached_dual_specpath_logs_spec(tmp_path, caplog):
+    import logging
+    from diot import Diot
+    from pipen.utils import logger as pipen_logger
+
+    workdir = SpecPath(tmp_path / "workdir")
+    metadir = workdir / "0"
+    await metadir.a_mkdir(parents=True, exist_ok=True)
+    (tmp_path / "workdir" / "0" / "job.script").write_text("echo ok")
+
+    in_spec = tmp_path / "spec_in.txt"
+    in_mounted = tmp_path / "mounted_in.txt"
+    in_spec.write_text("in")
+    in_mounted.write_text("in")
+    out_spec = tmp_path / "spec_out.txt"
+    out_mounted = tmp_path / "mounted_out.txt"
+    out_spec.write_text("out")
+    out_mounted.write_text("out")
+
+    job = Job(index=0, cmd=(), workdir=workdir)
+    proc = MagicMock()
+    proc.name = "dual_proc"
+    proc.size = 1
+    proc.dirsig = 0
+    proc.pipeline.config.dirsig = 0
+    proc.input.type = Diot({"in": "file"})
+    proc.log = lambda level, msg, *args, logger=pipen_logger: Proc.log(
+        proc, level, msg, *args, logger=logger
+    )
+    job.proc = proc
+    job.__dict__["input"] = {
+        "in": SpecPath(in_spec, mounted=in_mounted).mounted,
+    }
+    job._output_types = Diot({"out": "file"})
+    job.output = {
+        "out": SpecPath(out_spec, mounted=out_mounted).mounted,
+    }
+
+    old_in_spec = str(tmp_path / "old_spec_in.txt")
+    old_out_spec = str(tmp_path / "old_spec_out.txt")
+    sig_file = tmp_path / "workdir" / "0" / "job.signature.toml"
+
+    # 1. Mismatched FILE input -> should log .spec, not mounted path
+    sig = {
+        "input": {"type": {"in": "file"}, "data": {"in": old_in_spec}},
+        "output": {"type": {"out": "file"}, "data": {"out": str(out_spec)}},
+        "ctime": time.time() + 100,
+    }
+    sig_file.write_text(Diot(sig).to_toml())
+    with caplog.at_level(logging.DEBUG, logger=pipen_logger.logger.name):
+        caplog.clear()
+        assert not await job._check_cached()
+    assert f"// -{old_in_spec}" in caplog.text
+    assert f"// +{in_spec}" in caplog.text
+    assert str(in_mounted) not in caplog.text
+
+    # 2. Mismatched FILE output -> should log .spec, not mounted path
+    sig["input"]["data"]["in"] = str(in_spec)
+    sig["output"]["data"]["out"] = old_out_spec
+    sig_file.write_text(Diot(sig).to_toml())
+    with caplog.at_level(logging.DEBUG, logger=pipen_logger.logger.name):
+        caplog.clear()
+        assert not await job._check_cached()
+    assert f"// -{old_out_spec}" in caplog.text
+    assert f"// +{out_spec}" in caplog.text
+    assert str(out_mounted) not in caplog.text
+

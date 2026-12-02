@@ -148,7 +148,7 @@ class JobCaching:
                         (diff.startswith("+") or diff.startswith("-"))
                         and not diff.startswith("+++") and not diff.startswith("---")
                     ):
-                        self.log("debug", f"// {diff}")
+                        self.log("debug", "// %s", diff)
 
                 return False
 
@@ -175,8 +175,8 @@ class JobCaching:
                             inkey,
                             intype,
                         )
-                        self.log("debug", f"// -{sig_indata}")
-                        self.log("debug", f"// +{self.input[inkey]}")
+                        self.log("debug", "// -%s", sig_indata)
+                        self.log("debug", "// +%s", self.input[inkey])
                         return False
 
                 elif int(self.input[inkey] is None) + int(sig_indata is None) == 1:
@@ -203,8 +203,8 @@ class JobCaching:
                             inkey,
                             intype,
                         )
-                        self.log("debug", f"// -{sig_indata}")
-                        self.log("debug", f"// +{self.input[inkey]}")
+                        self.log("debug", "// -%s", sig_indata)
+                        self.log("debug", "// +%s", self.input[inkey].spec)
                         return False
 
                     mtime = await get_mtime(self.input[inkey].spec, dirsig)
@@ -286,8 +286,8 @@ class JobCaching:
                             outkey,
                             outtype,
                         )
-                        self.log("debug", f"// -{sig_outdata}")
-                        self.log("debug", f"// +{self.output[outkey]}")
+                        self.log("debug", "// -%s", sig_outdata)
+                        self.log("debug", "// +%s", self.output[outkey])
                         return False
 
                 else:  # FILE/DIR
@@ -298,8 +298,8 @@ class JobCaching:
                             outkey,
                             outtype,
                         )
-                        self.log("debug", f"// -{sig_outdata}")
-                        self.log("debug", f"// +{self.output[outkey]}")
+                        self.log("debug", "// -%s", sig_outdata)
+                        self.log("debug", "// +%s", self.output[outkey].spec)
                         return False
 
                     if not await self.output[outkey].spec.a_exists():
