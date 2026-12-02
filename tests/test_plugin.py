@@ -107,3 +107,40 @@ def test_jobcmd_hooks(pipen):
     assert "# on_jobcmd_init from myjobcmdplugin" in content
     assert "# on_jobcmd_prep from myjobcmdplugin" in content
     assert "# on_jobcmd_end from myjobcmdplugin" in content
+
+
+async def test_on_job_cached_status_flush(tmp_path):
+    from unittest.mock import AsyncMock, MagicMock
+    from xqute import JobStatus
+    from xqute.path import SpecPath
+    from pipen.job import Job
+    from pipen.pluginmgr import PipenMainPlugin
+
+    workdir = SpecPath(tmp_path / "workdir")
+    metadir = workdir / "0"
+    await metadir.a_mkdir(parents=True, exist_ok=True)
+
+    job = Job(index=0, cmd=(), workdir=workdir)
+    job.proc = MagicMock()
+    status_file = tmp_path / "workdir" / "0" / "job.status"
+
+    # 1. Missing job.status -> flush=True and writes FINISHED
+    job.set_status = AsyncMock(wraps=job.set_status)
+    await PipenMainPlugin.on_job_cached(job)
+    job.set_status.assert_awaited_once_with(JobStatus.FINISHED, flush=True)
+    assert int(status_file.read_text()) == JobStatus.FINISHED
+
+    # 2. Already FINISHED on disk -> flush=False
+    job._status = JobStatus.INIT
+    job.set_status = AsyncMock(wraps=job.set_status)
+    await PipenMainPlugin.on_job_cached(job)
+    job.set_status.assert_awaited_once_with(JobStatus.FINISHED, flush=False)
+
+    # 3. Non-FINISHED status on disk -> flush=True
+    status_file.write_text(str(JobStatus.INIT))
+    job._status = JobStatus.INIT
+    job.set_status = AsyncMock(wraps=job.set_status)
+    await PipenMainPlugin.on_job_cached(job)
+    job.set_status.assert_awaited_once_with(JobStatus.FINISHED, flush=True)
+    assert int(status_file.read_text()) == JobStatus.FINISHED
+

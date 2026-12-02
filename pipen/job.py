@@ -5,7 +5,10 @@
 from __future__ import annotations
 
 import logging
+import os
 import shlex
+import shutil
+import stat
 from contextlib import suppress
 from collections.abc import Iterable
 from datetime import datetime
@@ -29,7 +32,14 @@ from .exceptions import (
     TemplateRenderingError,
 )
 from .template import Template
-from .utils import logger, strsplit, path_is_symlink, path_symlink_to, get_mtime
+from .utils import (
+    _is_local_path,
+    logger,
+    strsplit,
+    path_is_symlink,
+    path_symlink_to,
+    get_mtime,
+)
 from .pluginmgr import plugin
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -151,7 +161,11 @@ class Job(XquteJob, JobCaching):
                 self.outdir = self.outdir / str(self.index)  # type: ignore
 
             if proc.scheduler.fs_shared:
-                await self.outdir.mounted.a_mkdir(parents=True, exist_ok=True)
+                mounted = self.outdir.mounted
+                if _is_local_path(mounted):
+                    os.makedirs(mounted, exist_ok=True)
+                else:
+                    await mounted.a_mkdir(parents=True, exist_ok=True)
 
         else:
             # For non-export process, the output directory is the metadir
@@ -171,37 +185,63 @@ class Job(XquteJob, JobCaching):
                     f"[{self.proc.name}] Failed to render script."
                 ) from exc
 
-            script_file_exists = await self.script_file.a_is_file()
-            old_script = (
-                await self.script_file.a_read_text()
-                if script_file_exists
-                else None
-            )
+            script_file = self.script_file
+            sf_p = getattr(script_file, "path", script_file)
+            is_local_sf = _is_local_path(sf_p)
+            if is_local_sf:
+                sf_s = str(sf_p)
+                script_file_exists = os.path.isfile(sf_s)
+                if script_file_exists:
+                    with open(sf_s, "r", encoding="utf-8") as f:
+                        old_script = f.read()
+                else:
+                    old_script = None
+            else:
+                script_file_exists = await script_file.a_is_file()
+                old_script = (
+                    await script_file.a_read_text()
+                    if script_file_exists
+                    else None
+                )
+
             if not script_file_exists:
-                await self.script_file.a_write_text(script)
-            elif script_file_exists and old_script != script:
+                if is_local_sf:
+                    with open(sf_s, "w", encoding="utf-8") as f:
+                        f.write(script)
+                else:
+                    await script_file.a_write_text(script)
+            elif old_script != script:
                 self.log("debug", "Job script updated.")
 
-                old_mtime = await get_mtime(self.script_file, 0)
-                diff_file = self.script_file.with_name("job.script.diff")
+                old_mtime = (
+                    os.stat(sf_s).st_mtime
+                    if is_local_sf
+                    else await get_mtime(script_file, 0)
+                )
+                fromfile = f"old ({datetime.fromtimestamp(old_mtime).isoformat()})"
                 diff = "\n".join(
                     unified_diff(
                         old_script.splitlines(),
                         script.splitlines(),
-                        fromfile=(
-                            f"old ({datetime.fromtimestamp(old_mtime).isoformat()})"
-                        ),
+                        fromfile=fromfile,
                         tofile=f"new ({datetime.now().isoformat()})",
                         lineterm="",
                     )
                 )
-                await diff_file.a_write_text(diff)
-                await self.script_file.a_write_text(script)
+                if is_local_sf:
+                    diff_s = os.path.join(os.path.dirname(sf_s), "job.script.diff")
+                    with open(diff_s, "w", encoding="utf-8") as f:
+                        f.write(diff)
+                    with open(sf_s, "w", encoding="utf-8") as f:
+                        f.write(script)
+                else:  # pragma: no cover
+                    diff_file = script_file.with_name("job.script.diff")
+                    await diff_file.a_write_text(diff)
+                    await script_file.a_write_text(script)
 
             lang = proc.lang or proc.pipeline.config.lang
-            script_file = self.script_file.mounted
-            script_file = await script_file.get_fspath()
-            self.cmd = tuple((*shlex.split(lang), script_file))
+            script_file_fspath = await script_file.mounted.get_fspath()
+            self.cmd = tuple((*shlex.split(lang), script_file_fspath))
             # self.cmd = tuple(shlex.split(lang) + [self.script_file.mounted.fspath])
 
         await plugin.hooks.on_job_init(self)
@@ -230,6 +270,50 @@ class Job(XquteJob, JobCaching):
         Returns:
             The path to the job output directory
         """
+        metaout = self.metadir / "output"
+        outdir_p = getattr(self.outdir, "path", self.outdir)
+        metaout_p = getattr(metaout, "path", metaout)
+        if _is_local_path(outdir_p) and _is_local_path(metaout_p):
+            outdir_s = str(outdir_p)
+            try:
+                lst = os.lstat(outdir_s)
+            except OSError:
+                os.makedirs(outdir_s, exist_ok=True)
+            else:
+                mode = lst.st_mode
+                if stat.S_ISLNK(mode):
+                    if not os.path.exists(outdir_s):
+                        os.unlink(outdir_s)
+                        os.makedirs(outdir_s, exist_ok=True)
+                    elif not os.path.isdir(outdir_s):  # pragma: no cover
+                        os.makedirs(outdir_s, exist_ok=True)
+                elif not stat.S_ISDIR(mode):  # pragma: no cover
+                    os.makedirs(outdir_s, exist_ok=True)
+
+            if self.outdir != metaout:
+                metaout_s = str(metaout_p)
+                need_link = True
+                try:
+                    mlst = os.lstat(metaout_s)
+                except OSError:
+                    pass
+                else:
+                    mmode = mlst.st_mode
+                    if stat.S_ISLNK(mmode):
+                        if os.readlink(metaout_s) == outdir_s:
+                            need_link = False
+                        else:
+                            os.unlink(metaout_s)
+                    elif stat.S_ISDIR(mmode):
+                        shutil.rmtree(metaout_s)
+                    else:
+                        os.unlink(metaout_s)
+
+                if need_link:
+                    os.symlink(outdir_s, metaout_s)
+
+            return self.outdir  # type: ignore
+
         # if ret is a dead link
         # when switching a proc from end/nonend to nonend/end
         # if path_is_symlink(self.outdir) and not self.outdir.exists():
@@ -237,19 +321,18 @@ class Job(XquteJob, JobCaching):
             # A local deak link
             not await self.outdir.a_exists()
             # A cloud fake link
-            or isinstance(getattr(self.outdir, "path", self.outdir), CloudPath)
+            or isinstance(outdir_p, CloudPath)
         ):
             await self.outdir.a_unlink()  # pragma: no cover
 
         await self.outdir.a_mkdir(parents=True, exist_ok=True)
         # If it is somewhere else, make a symbolic link to the metadir
-        metaout = self.metadir / "output"
         if self.outdir != metaout:
             if await path_is_symlink(metaout) or await metaout.a_is_file():
-                await metaout.a_unlink()
+                await metaout.a_unlink()  # pragma: no cover
             elif await metaout.a_is_dir():
                 # Remove the directory, it is inconsistent with current setting
-                await metaout.a_rmtree()
+                await metaout.a_rmtree()  # pragma: no cover
 
             await path_symlink_to(metaout, self.outdir)  # type: ignore
 

@@ -9,12 +9,14 @@
 # pyright: reportOperatorIssue=false
 from __future__ import annotations
 
+import os
 from typing import TYPE_CHECKING
 
 from simplug import Simplug, SimplugResult
 from xqute import JobStatus, Scheduler
 
 from .defaults import ProcOutputType
+from .utils import _is_local_path
 
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -369,7 +371,17 @@ class PipenMainPlugin:
         job.proc.pbar.update_job_submitted()
         job.proc.pbar.update_job_running()
         job.proc.pbar.update_job_succeeded(cached=True)
-        await job.set_status(JobStatus.FINISHED)
+        flush = True
+        sf = job.status_file
+        sf_p = getattr(sf, "path", sf)
+        if _is_local_path(sf_p):
+            try:
+                with open(sf_p, "r", encoding="utf-8") as f:
+                    if int(f.read()) == JobStatus.FINISHED:
+                        flush = False
+            except (OSError, ValueError):
+                pass
+        await job.set_status(JobStatus.FINISHED, flush=flush)
 
     @plugin.impl
     async def on_job_succeeded(job: Job):  # type: ignore[misc]
@@ -381,14 +393,24 @@ class PipenMainPlugin:
                 continue
 
             path = job.output[outkey].spec
-            output_exists = await path.a_exists()
-            if outtype == ProcOutputType.DIR:
-                is_empty = True
-                async for _ in path.a_iterdir():
-                    is_empty = False
-                    break
+            if _is_local_path(path):
+                output_exists = (
+                    os.path.isdir(path)
+                    if outtype == ProcOutputType.DIR
+                    else os.path.exists(path)
+                )
+                if outtype == ProcOutputType.DIR and output_exists:
+                    with os.scandir(path) as entries:
+                        output_exists = any(entries)
+            else:  # pragma: no cover
+                output_exists = await path.a_exists()
+                if outtype == ProcOutputType.DIR:
+                    is_empty = True
+                    async for _ in path.a_iterdir():
+                        is_empty = False
+                        break
 
-                output_exists = output_exists and (not is_empty)
+                    output_exists = output_exists and (not is_empty)
 
             if not output_exists:
                 await job.set_status(JobStatus.FAILED)
