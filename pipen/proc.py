@@ -11,6 +11,7 @@ import asyncio
 import inspect
 import logging
 from abc import ABC, ABCMeta
+from contextlib import suppress
 from functools import cached_property
 from typing import (
     Any,
@@ -541,11 +542,13 @@ class Proc(ABC, metaclass=ProcMeta):
             if self.xqute.is_feeding():
                 if self.xqute._tasks is not None:
                     self.xqute._tasks.cancel()
-                await self.xqute.stop_feeding()
+                with suppress(Exception):
+                    await self.xqute.stop_feeding()
             else:
                 cleanup = getattr(self.xqute.scheduler, "cleanup", None)
                 if cleanup is not None:
-                    await cleanup()
+                    with suppress(Exception):
+                        await cleanup()
             raise
         self.pbar.done()
         await plugin.hooks.on_proc_done(

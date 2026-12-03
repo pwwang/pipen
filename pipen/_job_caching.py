@@ -383,7 +383,7 @@ class JobCaching:
                 try:
                     with open(rc_p, "r", encoding="utf-8") as f:
                         rc = int(f.read())
-                except (FileNotFoundError, ValueError, TypeError, OSError):
+                except (ValueError, TypeError, OSError):
                     rc = -9
             else:
                 rc = await self.get_rc()

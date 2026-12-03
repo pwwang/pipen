@@ -281,6 +281,36 @@ async def test_proc_run_cleans_up_scheduler_on_proc_start_error(pipen):
     ] == []
 
 
+@pytest.mark.forked
+async def test_proc_run_preserves_original_error_when_cleanup_fails(pipen):
+    from simplug import ResultError
+    from pipen.exceptions import TemplateRenderingError
+    from pipen.scheduler import LocalScheduler
+
+    class FailingCleanupScheduler(LocalScheduler):
+        async def cleanup(self):
+            raise RuntimeError("TEARDOWN")
+
+    class PrepareErrorProc(SimpleProc):
+        async def _prepare_jobs_in_batch(self, indexes):
+            raise TemplateRenderingError("ORIGINAL")
+
+    proc = Proc.from_proc(
+        PrepareErrorProc,
+        input_data=[1],
+        scheduler=FailingCleanupScheduler,
+    )
+    with pytest.raises(BaseException) as excinfo:
+        await pipen.set_starts(proc).async_run()
+
+    exc = excinfo.value
+    if isinstance(exc, ResultError):
+        exc = exc.__cause__
+    assert isinstance(exc, TemplateRenderingError)
+    assert "ORIGINAL" in str(exc)
+    assert not isinstance(exc, RuntimeError)
+
+
 def test_proc_repr():
     assert repr(SimpleProc) == "<Proc:SimpleProc>"
 
