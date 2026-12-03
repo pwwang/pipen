@@ -419,3 +419,16 @@ async def test_get_mtime_corrupt_fake_symlink_does_not_raise(tmp_path):
 
     # It is still recognized as a fake symlink by its prefix.
     assert await path_is_symlink(PanPath(corrupt)) is True
+
+
+async def test_get_mtime_cloud_fake_symlink_corrupt_bytes(tmp_path, monkeypatch):
+    import os
+
+    corrupt = tmp_path / "corrupt_fake_link"
+    corrupt.write_bytes(b"pipen-symlink:" + b"\xff\xfe\x80\x81")
+
+    # Force the cloud/async branch of get_mtime.
+    monkeypatch.setattr("pipen.utils._is_local_path", lambda path: False)
+
+    # The corrupt marker is treated as a plain file: no exception, own mtime.
+    assert await get_mtime(PanPath(corrupt), 1) == os.stat(corrupt).st_mtime
