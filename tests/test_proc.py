@@ -18,6 +18,7 @@ from .helpers import (  # noqa: F401
     FileInputProc,
     RelPathScriptProc,
     ScriptNotExistsProc,
+    ScriptRenderErrorProc,
     SimpleProc,
     InputTypeUnsupportedProc,
     pipen,
@@ -159,6 +160,80 @@ def test_proc_log_format_error(pipen):
     proc = SimpleProc(pipen)
     with pytest.raises(ValueError):
         proc.log("error", "This is an error log with %")
+
+
+@pytest.mark.forked
+async def test_proc_run_cleans_up_tasks_on_prepare_error(pipen):
+    import asyncio
+    from pipen import plugin
+    from pipen.exceptions import TemplateRenderingError
+    from pipen.scheduler import LocalScheduler
+
+    cleaned_up = False
+    shutdown_called = False
+
+    class TrackingScheduler(LocalScheduler):
+        async def cleanup(self):
+            nonlocal cleaned_up
+            cleaned_up = True
+            await super().cleanup()
+
+    @plugin.register
+    class ShutdownTracker:
+        @plugin.impl
+        def on_proc_shutdown(proc, sig):
+            nonlocal shutdown_called
+            shutdown_called = True
+
+    proc = Proc.from_proc(
+        ScriptRenderErrorProc,
+        input_data=[1],
+        scheduler=TrackingScheduler,
+    )
+    with pytest.raises(TemplateRenderingError, match="script"):
+        await pipen.set_starts(proc).async_run()
+
+    assert cleaned_up
+    assert not shutdown_called
+    assert [
+        t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+    ] == []
+
+
+@pytest.mark.forked
+async def test_proc_run_cleans_up_scheduler_on_proc_start_error(pipen):
+    import asyncio
+    from simplug import ResultError
+    from pipen import plugin
+    from pipen.scheduler import LocalScheduler
+
+    cleaned_up = False
+
+    class TrackingScheduler(LocalScheduler):
+        async def cleanup(self):
+            nonlocal cleaned_up
+            cleaned_up = True
+            await super().cleanup()
+
+    @plugin.register
+    class FailingStartPlugin:
+        @plugin.impl
+        async def on_proc_start(proc):
+            raise RuntimeError("boom in on_proc_start")
+
+    proc = Proc.from_proc(
+        SimpleProc,
+        input_data=[1],
+        scheduler=TrackingScheduler,
+    )
+    with pytest.raises(ResultError) as excinfo:
+        await pipen.set_starts(proc).async_run()
+
+    assert isinstance(excinfo.value.__cause__, RuntimeError)
+    assert cleaned_up
+    assert [
+        t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+    ] == []
 
 
 def test_proc_repr():

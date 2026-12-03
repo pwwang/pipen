@@ -73,72 +73,83 @@ class GbatchScheduler(SchedulerPostInit, XquteGbatchScheduler):  # type: ignore[
     async def init_proc(self, proc: Proc):
         await super().init_proc(proc)
 
-        volumes = self.config["taskGroups"][0]["taskSpec"]["volumes"]
-        # Check mount_as_cwd was given and workdir_set
-        # if mount_as_cwd is given, and the first volume must be the mount_as_cwd
-        outdir = proc.pipeline.outdir
-        outdir_mount_needed = False
-        mounted_outdir = (
-            f"{self.DEFAULT_MOUNTED_ROOT}/"
-            f"{DEFAULT_WORKDIR_NAME}-{proc.pipeline.name}-output"
-        )
-        if self._kwargs["mount_as_cwd"]:
-            outdir_mount_needed = outdir.is_absolute()  # type: ignore
-            if not outdir_mount_needed:
-                mounted_outdir = f"{self.cwd}/{outdir}"
-                outdir = PanPath(self._kwargs['mount_as_cwd']) / outdir  # type: ignore
-
-        elif self.cwd:
-            cwd = Path(self.cwd)
-            outdir_mount_needed = outdir.is_absolute()  # type: ignore
-            if not outdir_mount_needed:
-                cloud_cwd = None
-                for vol in volumes:
-                    if cwd.is_relative_to(vol["mountPath"]):
-                        cloud_cwd = (
-                            PanPath(f"gs://{vol['gcs']['remotePath']}")
-                            / cwd.relative_to(vol["mountPath"]),
-                            Path(vol["mountPath"]) / cwd.relative_to(vol["mountPath"]),
-                        )
-                        break
-
-                if cloud_cwd is None:
-                    raise ValueError(
-                        "Can't determine outdir with a relative path to "
-                        "the mounted cwd. Use an absolute path for outdir or ensure "
-                        "`cwd` is under one of the mounted paths."
+        try:
+            volumes = self.config["taskGroups"][0]["taskSpec"]["volumes"]
+            # Check mount_as_cwd was given and workdir_set
+            # if mount_as_cwd is given, and the first volume must be the mount_as_cwd
+            outdir = proc.pipeline.outdir
+            outdir_mount_needed = False
+            mounted_outdir = (
+                f"{self.DEFAULT_MOUNTED_ROOT}/"
+                f"{DEFAULT_WORKDIR_NAME}-{proc.pipeline.name}-output"
+            )
+            if self._kwargs["mount_as_cwd"]:
+                outdir_mount_needed = outdir.is_absolute()  # type: ignore
+                if not outdir_mount_needed:
+                    mounted_outdir = f"{self.cwd}/{outdir}"
+                    outdir = (
+                        PanPath(self._kwargs["mount_as_cwd"]) / outdir  # type: ignore
                     )
 
-                mounted_outdir = cloud_cwd[1] / outdir  # type: ignore
-                outdir = cloud_cwd[0] / outdir  # type: ignore
-        else:
-            outdir_mount_needed = True
+            elif self.cwd:
+                cwd = Path(self.cwd)
+                outdir_mount_needed = outdir.is_absolute()  # type: ignore
+                if not outdir_mount_needed:
+                    cloud_cwd = None
+                    for vol in volumes:
+                        if cwd.is_relative_to(vol["mountPath"]):
+                            cloud_cwd = (
+                                PanPath(f"gs://{vol['gcs']['remotePath']}")
+                                / cwd.relative_to(vol["mountPath"]),
+                                Path(vol["mountPath"])
+                                / cwd.relative_to(vol["mountPath"]),
+                            )
+                            break
 
-        # Check if pipeline outdir is a GSPath
-        if not isinstance(outdir, GSPath):
-            raise ValueError(
-                "'gbatch' scheduler requires google cloud storage 'outdir'."
-            )
+                    if cloud_cwd is None:
+                        raise ValueError(
+                            "Can't determine outdir with a relative path to "
+                            "the mounted cwd. Use an absolute path for outdir or "
+                            "ensure `cwd` is under one of the mounted paths."
+                        )
 
-        if outdir_mount_needed:
-            # update the config to map the outdir to vm
-            volumes.append(
-                Diot(
-                    {
-                        "gcs": {
-                            "remotePath": "/".join(outdir.parts[1:]),
-                        },
-                        "mountPath": mounted_outdir,
-                    }
+                    mounted_outdir = cloud_cwd[1] / outdir  # type: ignore
+                    outdir = cloud_cwd[0] / outdir  # type: ignore
+            else:
+                outdir_mount_needed = True
+
+            # Check if pipeline outdir is a GSPath
+            if not isinstance(outdir, GSPath):
+                raise ValueError(
+                    "'gbatch' scheduler requires google cloud storage 'outdir'."
                 )
+
+            if outdir_mount_needed:
+                # update the config to map the outdir to vm
+                volumes.append(
+                    Diot(
+                        {
+                            "gcs": {
+                                "remotePath": "/".join(outdir.parts[1:]),
+                            },
+                            "mountPath": mounted_outdir,
+                        }
+                    )
+                )
+
+            # add labels
+            self.config["labels"]["pipeline"] = (  # type: ignore
+                proc.pipeline.name.lower()
             )
+            self.config["labels"]["proc"] = proc.name.lower()  # type: ignore
 
-        # add labels
-        self.config["labels"]["pipeline"] = proc.pipeline.name.lower()  # type: ignore
-        self.config["labels"]["proc"] = proc.name.lower()  # type: ignore
-
-        export_dir = SpecPath(outdir, mounted=mounted_outdir)  # type: ignore
-        proc._export_dir = export_dir / proc.name  # type: ignore
+            export_dir = SpecPath(outdir, mounted=mounted_outdir)  # type: ignore
+            proc._export_dir = export_dir / proc.name  # type: ignore
+        except BaseException:
+            cleanup = getattr(self, "cleanup", None)
+            if cleanup is not None:
+                await cleanup()
+            raise
 
 
 class ContainerScheduler(  # type: ignore[misc]

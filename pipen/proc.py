@@ -496,32 +496,45 @@ class Proc(ABC, metaclass=ProcMeta):
         )
         self.submission_batch = self.xqute.scheduler.subm_batch
         await self.xqute.scheduler.init_proc(self)
-        # for the plugin hooks to access
-        self.xqute.proc = self
-        # init pbar
-        self.pbar = self.pipeline.pbar.proc_bar(self.input.data.shape[0], self.name)
+        try:
+            # for the plugin hooks to access
+            self.xqute.proc = self
+            # init pbar
+            self.pbar = self.pipeline.pbar.proc_bar(
+                self.input.data.shape[0], self.name
+            )
 
-        await plugin.hooks.on_proc_start(self)
-        await self.xqute.run_until_complete(keep_feeding=True)
+            await plugin.hooks.on_proc_start(self)
+            await self.xqute.run_until_complete(keep_feeding=True)
 
-        # split job preparation into batches (self.submission_batch)
-        # for example, job indexes: 0-9 and submission_batch=3
-        # will be split into [0,3,6,9], [1,4,7], [2,5,8]
-        job_indexes_batches: List[List[int]] = [
-            [] for _ in range(self.submission_batch)
-        ]
-        for i in range(self.input.data.shape[0]):
-            job_indexes_batches[i % self.submission_batch].append(i)
+            # split job preparation into batches (self.submission_batch)
+            # for example, job indexes: 0-9 and submission_batch=3
+            # will be split into [0,3,6,9], [1,4,7], [2,5,8]
+            job_indexes_batches: List[List[int]] = [
+                [] for _ in range(self.submission_batch)
+            ]
+            for i in range(self.input.data.shape[0]):
+                job_indexes_batches[i % self.submission_batch].append(i)
 
-        cached_job_list = await asyncio.gather(
-            *(self._prepare_jobs_in_batch(batch) for batch in job_indexes_batches)
-        )
+            cached_job_list = await asyncio.gather(
+                *(self._prepare_jobs_in_batch(batch) for batch in job_indexes_batches)
+            )
 
-        cached_jobs = [i for sublist in cached_job_list for i in sublist]
-        if cached_jobs:
-            self.log("info", "Cached jobs: %s", brief_list(cached_jobs))
+            cached_jobs = [i for sublist in cached_job_list for i in sublist]
+            if cached_jobs:
+                self.log("info", "Cached jobs: %s", brief_list(cached_jobs))
 
-        await self.xqute.stop_feeding()
+            await self.xqute.stop_feeding()
+        except BaseException:
+            if self.xqute.is_feeding():
+                if self.xqute._tasks is not None:
+                    self.xqute._tasks.cancel()
+                await self.xqute.stop_feeding()
+            else:
+                cleanup = getattr(self.xqute.scheduler, "cleanup", None)
+                if cleanup is not None:
+                    await cleanup()
+            raise
         self.pbar.done()
         await plugin.hooks.on_proc_done(
             self,
