@@ -330,6 +330,40 @@ async def test_gbatch_init_proc_closes_rest_session_on_error():
     assert client._session is None
 
 
+async def test_gbatch_init_proc_preserves_original_error_when_cleanup_fails():
+    from xqute.schedulers.gbatch_api import GBatchApiClient
+
+    client = GBatchApiClient(project="test_project", location="test_location")
+
+    async def fake_get_job(jid):
+        return None
+
+    client.get_job = fake_get_job
+
+    gbatch = get_scheduler("gbatch")(
+        project="test_project",
+        location="test_location",
+        workdir="gs://test-bucket/workdir",
+        api="rest",
+    )
+    gbatch._api_client = client
+
+    async def boom():
+        raise RuntimeError("TEARDOWN")
+
+    gbatch.cleanup = boom
+
+    pipeline = MagicMock(outdir=PanPath("/local/outdir"))
+    proc = MagicMock(pipeline=pipeline)
+    proc.name = "test_proc"
+
+    with pytest.raises(BaseException) as excinfo:
+        await gbatch.init_proc(proc)
+
+    assert isinstance(excinfo.value, ValueError)
+    assert not isinstance(excinfo.value, RuntimeError)
+
+
 async def test_container_relative_outdir_with_cmd(tmp_path):
     tmp_path = PanPath(tmp_path)
     container = get_scheduler("container")(
