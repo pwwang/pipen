@@ -217,7 +217,8 @@ def test_check_cached_script_file_newer(caplog, pipen, infile):
     pipen.set_starts(proc_script_newer).run()
 
     script_file = proc_script_newer.workdir / "0" / "job.script"
-    os.utime(script_file, (script_file.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), script_file.stat().st_mtime) + 10
+    os.utime(script_file, (new_mtime, new_mtime))
     pipen.set_starts(proc_script_newer).run()
     assert "Not cached (script file is newer" in caplog.text
 
@@ -274,7 +275,8 @@ def test_check_cached_infile_newer(caplog, pipen, infile):
     pipen.set_starts(proc_infile_newer).run()
 
     caplog.clear()
-    os.utime(infile, (infile.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), infile.stat().st_mtime) + 10
+    os.utime(infile, (new_mtime, new_mtime))
     pipen.set_starts(proc_infile_newer).run()
     assert "Not cached (Input file 'infile' is newer:" in caplog.text
 
@@ -295,7 +297,8 @@ def test_check_cached_infiles_newer(caplog, pipen, infile):
     pipen.set_starts(proc_infile_newer).run()
 
     caplog.clear()
-    os.utime(infile, (infile.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), infile.stat().st_mtime) + 10
+    os.utime(infile, (new_mtime, new_mtime))
     # wait for 1 second to make sure the new mtime is different
     time.sleep(1)
     pipen.set_starts(proc_infile_newer).run()
@@ -720,5 +723,3 @@ async def test_check_cached_signature_dict_and_none_roundtrip(tmp_path):
 
     await job.cache()
     assert await job._check_cached() is True
-
-

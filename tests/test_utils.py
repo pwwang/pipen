@@ -406,4 +406,3 @@ async def test_get_mtime_local_symlinks_and_fake_symlinks(tmp_path):
 
     # String path -> works without pre-wrapping in PanPath
     assert await get_mtime(str(target_file)) == os.lstat(target_file).st_mtime
-

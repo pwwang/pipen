@@ -143,4 +143,3 @@ async def test_on_job_cached_status_flush(tmp_path):
     await PipenMainPlugin.on_job_cached(job)
     job.set_status.assert_awaited_once_with(JobStatus.FINISHED, flush=True)
     assert int(status_file.read_text()) == JobStatus.FINISHED
-
