@@ -496,6 +496,7 @@ class Proc(ABC, metaclass=ProcMeta):
         )
         self.submission_batch = self.xqute.scheduler.subm_batch
         await self.xqute.scheduler.init_proc(self)
+        prepare_tasks: List[asyncio.Future] = []
         try:
             # for the plugin hooks to access
             self.xqute.proc = self
@@ -516,9 +517,20 @@ class Proc(ABC, metaclass=ProcMeta):
             for i in range(self.input.data.shape[0]):
                 job_indexes_batches[i % self.submission_batch].append(i)
 
-            cached_job_list = await asyncio.gather(
-                *(self._prepare_jobs_in_batch(batch) for batch in job_indexes_batches)
-            )
+            prepare_tasks = [
+                asyncio.ensure_future(self._prepare_jobs_in_batch(batch))
+                for batch in job_indexes_batches
+            ]
+            try:
+                cached_job_list = await asyncio.gather(*prepare_tasks)
+            except BaseException:
+                # gather() does not cancel its siblings on the first failure;
+                # they would keep calling create_job/prepare/feed into a xqute
+                # whose tasks and scheduler transport are about to be torn down.
+                for task in prepare_tasks:
+                    task.cancel()
+                await asyncio.gather(*prepare_tasks, return_exceptions=True)
+                raise
 
             cached_jobs = [i for sublist in cached_job_list for i in sublist]
             if cached_jobs:
