@@ -548,7 +548,7 @@ async def _get_mtime_local(path: Path | str, dir_depth: int) -> float:
                         )
                     else:
                         dest = None
-            except OSError:  # pragma: no cover
+            except (OSError, UnicodeDecodeError):
                 dest = None
 
             if dest is not None:
@@ -624,20 +624,28 @@ async def get_mtime(
         return mtime  # pragma: no cover
 
     # Fake symlink
-    dest = (
-        (await path.a_read_text())
-        .removeprefix("symlink:")
-        .removeprefix("pipen-symlink:")
-    )
-    dpath = PanPath(dest)
-    if dir_depth == 0 or not await dpath.a_is_dir():
-        out = (await path.a_stat(follow_symlinks=False)).st_mtime
-        return out.timestamp() if isinstance(out, datetime) else out
+    try:
+        dest = (
+            (await path.a_read_text())
+            .removeprefix("symlink:")
+            .removeprefix("pipen-symlink:")
+        )
+    except (OSError, UnicodeDecodeError):
+        # A corrupt or unreadable marker is just a plain file.
+        dest = None
 
-    async for file in dpath.a_iterdir():
-        mtime = max(mtime, await get_mtime(file, dir_depth - 1))
+    if dest is not None:
+        dpath = PanPath(dest)
+        if dir_depth == 0 or not await dpath.a_is_dir():
+            out = (await path.a_stat(follow_symlinks=False)).st_mtime
+            return out.timestamp() if isinstance(out, datetime) else out
 
-    return mtime
+        async for file in dpath.a_iterdir():
+            mtime = max(mtime, await get_mtime(file, dir_depth - 1))
+        return mtime
+
+    out = (await path.a_stat(follow_symlinks=False)).st_mtime
+    return out.timestamp() if isinstance(out, datetime) else out
 
 
 def is_subclass(obj: Any, cls: type) -> bool:

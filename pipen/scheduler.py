@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import suppress
 from typing import TYPE_CHECKING, Type
 from pathlib import Path
 
@@ -148,7 +149,8 @@ class GbatchScheduler(SchedulerPostInit, XquteGbatchScheduler):  # type: ignore[
         except BaseException:
             cleanup = getattr(self, "cleanup", None)
             if cleanup is not None:
-                await cleanup()
+                with suppress(Exception):
+                    await cleanup()
             raise
 
 
