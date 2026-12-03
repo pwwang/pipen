@@ -84,6 +84,7 @@ async def test_gbatch_scheduler_init():
         location="test_location",
         workdir="gs://test-bucket/workdir",
         mount="test",
+        gcloud="gcloud",
     )
 
     with pytest.raises(ValueError):
@@ -96,6 +97,7 @@ async def test_gbatch_scheduler_init():
             workdir="gs://test-bucket/workdir",
             image_uri="some-image",
             taskGroups=1,
+            gcloud="gcloud",
         )
 
     gbatch = gbatch_sched(
@@ -106,6 +108,7 @@ async def test_gbatch_scheduler_init():
         image_uri="some-image",
         entrypoint="/bin/bashx",
         commands=["-c"],
+        gcloud="gcloud",
     )
     await gbatch.post_init()
     task_spec = gbatch.config["taskGroups"][0]["taskSpec"]
@@ -124,6 +127,7 @@ async def test_gbatch_scheduler_post_init_non_gs_outdir():
         project="test_project",
         location="test_location",
         workdir="gs://test-bucket/workdir",
+        gcloud="gcloud",
     )
     pipeline = MagicMock(outdir=PanPath("/local/outdir"))
     proc = MagicMock(pipeline=pipeline)
@@ -137,6 +141,7 @@ async def test_gbatch_scheduler_post_init():
         project="test_project",
         location="test_location",
         workdir="gs://test-bucket/workdir",
+        gcloud="gcloud",
     )
     pipeline_outdir = PanPath("gs://test-bucket/outdir")
     pipeline = MagicMock(outdir=pipeline_outdir)
@@ -160,6 +165,7 @@ async def test_gbatch_scheduler_mount_as_cwd():
         location="test_location",
         workdir=".pipen",
         mount_as_cwd="gs://test-bucket/cwd",
+        gcloud="gcloud",
     )
     pipeline_outdir = PanPath("Pipeline-output")
     pipeline = MagicMock(outdir=pipeline_outdir)
@@ -183,6 +189,7 @@ async def test_gbatch_scheduler_mount_as_cwd_with_abs_workdir_outdir():
         location="test_location",
         workdir="gs://test-bucket/.pipen",
         mount_as_cwd="gs://test-bucket/cwd",
+        gcloud="gcloud",
     )
     pipeline_outdir = PanPath("gs://test-bucket/Pipeline-output")
     pipeline = MagicMock(outdir=pipeline_outdir)
@@ -256,6 +263,7 @@ async def test_gbatch_relative_outdir_with_cmd():
         workdir="gs://bucket/workdir",
         mount="gs://bucket/a/b/c:/mnt/disks/some",
         cwd="/mnt/disks/some/dir1/dir2",
+        gcloud="gcloud",
     )
     pipeline_outdir = PanPath("out/XYZ-output")
     pipeline = MagicMock(outdir=pipeline_outdir)
@@ -265,7 +273,9 @@ async def test_gbatch_relative_outdir_with_cmd():
     await gbatch.init_proc(proc)
 
     assert str(proc._export_dir) == "gs://bucket/a/b/c/dir1/dir2/out/XYZ-output/Process"
-    assert str(proc._export_dir.mounted) == "/mnt/disks/some/dir1/dir2/out/XYZ-output/Process"
+    assert str(proc._export_dir.mounted) == (
+        "/mnt/disks/some/dir1/dir2/out/XYZ-output/Process"
+    )
     volumes = gbatch.config["taskGroups"][0]["taskSpec"]["volumes"]
     assert len(volumes) == 2
 
@@ -277,6 +287,7 @@ async def test_gbatch_cwd_mount_not_found():
         workdir="gs://bucket/workdir",
         mount="gs://bucket/a/b/c:/mnt/disks/some",
         cwd="/mnt/disks/other/dir1/dir2",
+        gcloud="gcloud",
     )
     pipeline_outdir = PanPath("out/XYZ-output")
     pipeline = MagicMock(outdir=pipeline_outdir)
@@ -285,6 +296,38 @@ async def test_gbatch_cwd_mount_not_found():
     proc.name = "Process"
     with pytest.raises(ValueError):
         await gbatch.init_proc(proc)
+
+
+async def test_gbatch_init_proc_closes_rest_session_on_error():
+    from xqute.schedulers.gbatch_api import GBatchApiClient
+
+    client = GBatchApiClient(project="test_project", location="test_location")
+    opened = []
+
+    async def fake_get_job(jid):
+        opened.append(client._get_session())
+        return None
+
+    client.get_job = fake_get_job
+
+    gbatch = get_scheduler("gbatch")(
+        project="test_project",
+        location="test_location",
+        workdir="gs://test-bucket/workdir",
+        api="rest",
+    )
+    gbatch._api_client = client
+
+    pipeline = MagicMock(outdir=PanPath("/local/outdir"))
+    proc = MagicMock(pipeline=pipeline)
+    proc.name = "test_proc"
+
+    with pytest.raises(ValueError):
+        await gbatch.init_proc(proc)
+
+    assert len(opened) == 1
+    assert opened[0].closed
+    assert client._session is None
 
 
 async def test_container_relative_outdir_with_cmd(tmp_path):

@@ -354,3 +354,55 @@ async def test_path_is_symlink(tmp_path):
     d = PanPath(tmp_path) / "dir"
     await d.a_mkdir()
     assert not await path_is_symlink(d)
+    assert not path_is_symlink_sync(d)
+
+    small_file = PanPath(tmp_path) / "small.txt"
+    small_file.write_text("hello world 12345")
+    assert not await path_is_symlink(small_file)
+
+    tiny_file = PanPath(tmp_path) / "tiny.txt"
+    tiny_file.write_text("hi")
+    assert not await path_is_symlink(tiny_file)
+
+
+async def test_get_mtime_local_symlinks_and_fake_symlinks(tmp_path):
+    import os
+
+    # Broken local symlink -> 0.0
+    broken = tmp_path / "broken_link"
+    broken.symlink_to(tmp_path / "does_not_exist")
+    assert await get_mtime(broken) == 0.0
+
+    # Local symlink to char device (/dev/null) -> 0.0
+    devnull_link = tmp_path / "devnull_link"
+    devnull_link.symlink_to("/dev/null")
+    assert await get_mtime(devnull_link) == 0.0
+
+    # Local symlink to a regular file -> link's own lstat mtime
+    target_file = tmp_path / "target.txt"
+    target_file.write_text("content")
+    file_link = tmp_path / "file_link"
+    file_link.symlink_to(target_file)
+    assert await get_mtime(file_link, 1) == os.lstat(file_link).st_mtime
+
+    # Fake pipen-symlink to a local directory vs local file
+    target_dir = tmp_path / "target_dir"
+    target_dir.mkdir()
+    inner = target_dir / "inner.txt"
+    inner.write_text("inner")
+    os.utime(inner, (inner.stat().st_mtime - 50,) * 2)
+
+    fake_dir_link = tmp_path / "fake_dir_link"
+    fake_dir_link.write_text(f"pipen-symlink:{target_dir}")
+    assert await get_mtime(fake_dir_link, 0) == os.lstat(fake_dir_link).st_mtime
+    assert await get_mtime(fake_dir_link, 1) == os.lstat(inner).st_mtime
+
+    fake_file_link = tmp_path / "fake_file_link"
+    fake_file_link.write_text(f"pipen-symlink:{target_file}")
+    assert await get_mtime(fake_file_link, 1) == os.lstat(fake_file_link).st_mtime
+
+    # Missing local path -> 0.0
+    assert await get_mtime(tmp_path / "missing_path") == 0.0
+
+    # String path -> works without pre-wrapping in PanPath
+    assert await get_mtime(str(target_file)) == os.lstat(target_file).st_mtime

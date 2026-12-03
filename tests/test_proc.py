@@ -18,6 +18,7 @@ from .helpers import (  # noqa: F401
     FileInputProc,
     RelPathScriptProc,
     ScriptNotExistsProc,
+    ScriptRenderErrorProc,
     SimpleProc,
     InputTypeUnsupportedProc,
     pipen,
@@ -159,6 +160,125 @@ def test_proc_log_format_error(pipen):
     proc = SimpleProc(pipen)
     with pytest.raises(ValueError):
         proc.log("error", "This is an error log with %")
+
+
+@pytest.mark.forked
+async def test_proc_run_cleans_up_tasks_on_prepare_error(pipen):
+    import asyncio
+    from pipen import plugin
+    from pipen.exceptions import TemplateRenderingError
+    from pipen.scheduler import LocalScheduler
+
+    cleaned_up = False
+    shutdown_called = False
+
+    class TrackingScheduler(LocalScheduler):
+        async def cleanup(self):
+            nonlocal cleaned_up
+            cleaned_up = True
+            await super().cleanup()
+
+    @plugin.register
+    class ShutdownTracker:
+        @plugin.impl
+        def on_proc_shutdown(proc, sig):
+            nonlocal shutdown_called
+            shutdown_called = True
+
+    proc = Proc.from_proc(
+        ScriptRenderErrorProc,
+        input_data=[1],
+        scheduler=TrackingScheduler,
+    )
+    with pytest.raises(TemplateRenderingError, match="script"):
+        await pipen.set_starts(proc).async_run()
+
+    assert cleaned_up
+    assert not shutdown_called
+    assert [
+        t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+    ] == []
+
+
+@pytest.mark.forked
+async def test_proc_run_cancels_sibling_prepare_batches(pipen):
+    import asyncio
+    from pipen.exceptions import TemplateRenderingError
+
+    sibling_started = asyncio.Event()
+    never = asyncio.Event()
+    first_batch = True
+    sibling_resumed = False
+    sibling_cancelled = False
+
+    class SiblingCancelProc(SimpleProc):
+        async def _prepare_jobs_in_batch(self, indexes):
+            nonlocal first_batch, sibling_resumed, sibling_cancelled
+            if first_batch:
+                first_batch = False
+                # Wait until the sibling batch is suspended in its await, so
+                # the failure and the cancellation are deterministic.
+                await sibling_started.wait()
+                raise TemplateRenderingError("boom in batch")
+
+            sibling_started.set()
+            try:
+                await never.wait()
+            except asyncio.CancelledError:
+                sibling_cancelled = True
+                raise
+            sibling_resumed = True
+            return []
+
+    proc = Proc.from_proc(
+        SiblingCancelProc,
+        input_data=[1, 2, 3, 4],
+        submission_batch=2,
+    )
+    with pytest.raises(TemplateRenderingError, match="boom in batch"):
+        await pipen.set_starts(proc).async_run()
+
+    assert sibling_cancelled
+    assert not sibling_resumed
+    assert [
+        t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+    ] == []
+
+
+@pytest.mark.forked
+async def test_proc_run_cleans_up_scheduler_on_proc_start_error(pipen):
+    import asyncio
+    from simplug import ResultError
+    from pipen import plugin
+    from pipen.scheduler import LocalScheduler
+
+    cleaned_up = False
+
+    class TrackingScheduler(LocalScheduler):
+        async def cleanup(self):
+            nonlocal cleaned_up
+            cleaned_up = True
+            await super().cleanup()
+
+    @plugin.register
+    class FailingStartPlugin:
+        @plugin.impl
+        async def on_proc_start(proc):
+            raise RuntimeError("boom in on_proc_start")
+
+    proc = Proc.from_proc(
+        SimpleProc,
+        input_data=[1],
+        scheduler=TrackingScheduler,
+    )
+    with pytest.raises(ResultError) as excinfo:
+        await pipen.set_starts(proc).async_run()
+
+    assert isinstance(excinfo.value.__cause__, RuntimeError)
+    assert cleaned_up
+    assert [
+        t for t in asyncio.all_tasks() if t is not asyncio.current_task()
+    ] == []
 
 
 def test_proc_repr():

@@ -217,7 +217,8 @@ def test_check_cached_script_file_newer(caplog, pipen, infile):
     pipen.set_starts(proc_script_newer).run()
 
     script_file = proc_script_newer.workdir / "0" / "job.script"
-    os.utime(script_file, (script_file.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), script_file.stat().st_mtime) + 10
+    os.utime(script_file, (new_mtime, new_mtime))
     pipen.set_starts(proc_script_newer).run()
     assert "Not cached (script file is newer" in caplog.text
 
@@ -274,7 +275,8 @@ def test_check_cached_infile_newer(caplog, pipen, infile):
     pipen.set_starts(proc_infile_newer).run()
 
     caplog.clear()
-    os.utime(infile, (infile.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), infile.stat().st_mtime) + 10
+    os.utime(infile, (new_mtime, new_mtime))
     pipen.set_starts(proc_infile_newer).run()
     assert "Not cached (Input file 'infile' is newer:" in caplog.text
 
@@ -295,7 +297,8 @@ def test_check_cached_infiles_newer(caplog, pipen, infile):
     pipen.set_starts(proc_infile_newer).run()
 
     caplog.clear()
-    os.utime(infile, (infile.stat().st_mtime + 10,) * 2)
+    new_mtime = max(time.time(), infile.stat().st_mtime) + 10
+    os.utime(infile, (new_mtime, new_mtime))
     # wait for 1 second to make sure the new mtime is different
     time.sleep(1)
     pipen.set_starts(proc_infile_newer).run()
@@ -568,3 +571,155 @@ async def test_prepare_export_dir_specpath(tmp_path):
 
     assert job.outdir is outdir
     assert await outdir.a_exists()
+
+
+@pytest.mark.forked
+def test_check_cached_input_var_with_percent(caplog, pipen):
+    class VarInputProc(FileInputProcToDiff):
+        input = "in:var"
+
+    proc1 = Proc.from_proc(VarInputProc, input_data=["50%"])
+    proc2 = Proc.from_proc(VarInputProc, name="proc1", input_data=["60%"])
+    pipen.set_starts(proc1).run()
+
+    caplog.clear()
+    pipen.set_starts(proc2).run()
+    assert "Not cached (input in:var is different)" in caplog.text
+    assert "// -50%" in caplog.text
+    assert "// +60%" in caplog.text
+    assert "Failed to format log message" not in caplog.text
+
+
+async def test_check_cached_dual_specpath_logs_spec(tmp_path, caplog):
+    import logging
+    from diot import Diot
+    from pipen.utils import logger as pipen_logger
+
+    workdir = SpecPath(tmp_path / "workdir")
+    metadir = workdir / "0"
+    await metadir.a_mkdir(parents=True, exist_ok=True)
+    (tmp_path / "workdir" / "0" / "job.script").write_text("echo ok")
+
+    in_spec = tmp_path / "spec_in.txt"
+    in_mounted = tmp_path / "mounted_in.txt"
+    in_spec.write_text("in")
+    in_mounted.write_text("in")
+    out_spec = tmp_path / "spec_out.txt"
+    out_mounted = tmp_path / "mounted_out.txt"
+    out_spec.write_text("out")
+    out_mounted.write_text("out")
+
+    job = Job(index=0, cmd=(), workdir=workdir)
+    proc = MagicMock()
+    proc.name = "dual_proc"
+    proc.size = 1
+    proc.dirsig = 0
+    proc.pipeline.config.dirsig = 0
+    proc.input.type = Diot({"in": "file"})
+    proc.log = lambda level, msg, *args, logger=pipen_logger: Proc.log(
+        proc, level, msg, *args, logger=logger
+    )
+    job.proc = proc
+    job.__dict__["input"] = {
+        "in": SpecPath(in_spec, mounted=in_mounted).mounted,
+    }
+    job._output_types = Diot({"out": "file"})
+    job.output = {
+        "out": SpecPath(out_spec, mounted=out_mounted).mounted,
+    }
+
+    old_in_spec = str(tmp_path / "old_spec_in.txt")
+    old_out_spec = str(tmp_path / "old_spec_out.txt")
+    sig_file = tmp_path / "workdir" / "0" / "job.signature.toml"
+
+    # 1. Mismatched FILE input -> should log .spec, not mounted path
+    sig = {
+        "input": {"type": {"in": "file"}, "data": {"in": old_in_spec}},
+        "output": {"type": {"out": "file"}, "data": {"out": str(out_spec)}},
+        "ctime": time.time() + 100,
+    }
+    sig_file.write_text(Diot(sig).to_toml())
+    with caplog.at_level(logging.DEBUG, logger=pipen_logger.logger.name):
+        caplog.clear()
+        assert not await job._check_cached()
+    assert f"// -{old_in_spec}" in caplog.text
+    assert f"// +{in_spec}" in caplog.text
+    assert str(in_mounted) not in caplog.text
+
+    # 2. Mismatched FILE output -> should log .spec, not mounted path
+    sig["input"]["data"]["in"] = str(in_spec)
+    sig["output"]["data"]["out"] = old_out_spec
+    sig_file.write_text(Diot(sig).to_toml())
+    with caplog.at_level(logging.DEBUG, logger=pipen_logger.logger.name):
+        caplog.clear()
+        assert not await job._check_cached()
+    assert f"// -{old_out_spec}" in caplog.text
+    assert f"// +{out_spec}" in caplog.text
+    assert str(out_mounted) not in caplog.text
+
+
+async def test_prepare_outdir_local_fast_paths(tmp_path):
+    workdir = SpecPath(tmp_path / "workdir")
+    metadir = workdir / "0"
+    await metadir.a_mkdir(parents=True, exist_ok=True)
+    outdir = SpecPath(tmp_path / "outdir")
+    other_dir = tmp_path / "other_dir"
+    other_dir.mkdir()
+
+    # 1. outdir is a dead symlink -> unlinked and created as a real directory
+    (tmp_path / "outdir").symlink_to(tmp_path / "nonexistent_target")
+    job = Job(index=0, cmd=(), workdir=workdir)
+    job.outdir = outdir
+    await job.prepare_outdir()
+    assert (tmp_path / "outdir").is_dir()
+    assert not (tmp_path / "outdir").is_symlink()
+
+    metaout = tmp_path / "workdir" / "0" / "output"
+    assert metaout.is_symlink()
+    assert os.readlink(metaout) == str(tmp_path / "outdir")
+
+    # 2. metaout is already a symlink to outdir -> kept intact (same inode)
+    ino_before = os.lstat(metaout).st_ino
+    await job.prepare_outdir()
+    assert os.lstat(metaout).st_ino == ino_before
+    assert os.readlink(metaout) == str(tmp_path / "outdir")
+
+    # 3. metaout points to a different dir -> replaced with symlink to outdir
+    metaout.unlink()
+    metaout.symlink_to(other_dir)
+    await job.prepare_outdir()
+    assert metaout.is_symlink()
+    assert os.readlink(metaout) == str(tmp_path / "outdir")
+
+    # 4. metaout is a regular file -> unlinked and replaced with symlink to outdir
+    metaout.unlink()
+    metaout.write_text("stale file")
+    await job.prepare_outdir()
+    assert metaout.is_symlink()
+    assert os.readlink(metaout) == str(tmp_path / "outdir")
+
+
+async def test_check_cached_signature_dict_and_none_roundtrip(tmp_path):
+    from diot import Diot
+
+    workdir = SpecPath(tmp_path / "workdir")
+    metadir = workdir / "0"
+    await metadir.a_mkdir(parents=True, exist_ok=True)
+    (tmp_path / "workdir" / "0" / "job.script").write_text("echo ok")
+    out_file = tmp_path / "out.txt"
+    out_file.write_text("done")
+
+    job = Job(index=0, cmd=(), workdir=workdir)
+    proc = MagicMock()
+    proc.name = "roundtrip_proc"
+    proc.size = 1
+    proc.dirsig = 0
+    proc.pipeline.config.dirsig = 0
+    proc.input.type = Diot({"v": "var", "f": "file"})
+    job.proc = proc
+    job.__dict__["input"] = {"v": "hello", "f": None}
+    job._output_types = Diot({"o": "file"})
+    job.output = {"o": SpecPath(out_file).mounted}
+
+    await job.cache()
+    assert await job._check_cached() is True

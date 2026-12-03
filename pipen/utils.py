@@ -7,7 +7,9 @@
 # pyright: reportGeneralTypeIssues=false
 from __future__ import annotations
 
+import os
 import re
+import stat
 import sys
 import importlib
 import importlib.util
@@ -37,7 +39,7 @@ from typing import (
 
 import diot
 import simplug
-from panpath import PanPath, CloudPath, LocalPath
+from panpath import PanPath, CloudPath
 from rich.console import Console
 from rich.logging import RichHandler as _RichHandler
 from rich.table import Table
@@ -495,6 +497,93 @@ def pipen_banner() -> RenderableType:
     return table
 
 
+def _is_local_path(path: Any) -> bool:
+    """Return True if path is a local Path (and not a CloudPath)."""
+    return isinstance(path, Path) and not isinstance(path, CloudPath)
+
+
+async def _get_mtime_local(path: Path | str, dir_depth: int) -> float:
+    """Fast local implementation of get_mtime using os.lstat/os.stat/os.scandir."""
+    try:
+        lst = os.lstat(path)
+    except OSError:
+        return 0.0
+
+    mode = lst.st_mode
+    if stat.S_ISLNK(mode):
+        try:
+            st = os.stat(path)
+        except OSError:
+            return 0.0
+
+        if stat.S_ISCHR(st.st_mode):
+            return 0.0
+
+        if dir_depth == 0 or not stat.S_ISDIR(st.st_mode):
+            return lst.st_mtime
+
+        mtime = 0.0
+        with os.scandir(path) as entries:
+            for entry in entries:
+                mtime = max(mtime, await _get_mtime_local(entry.path, dir_depth - 1))
+        return mtime
+
+    if stat.S_ISCHR(mode):
+        return 0.0
+
+    if dir_depth == 0:
+        return lst.st_mtime
+
+    if stat.S_ISREG(mode):
+        if 8 <= lst.st_size <= 4096:
+            try:
+                with open(path, "rb") as f:
+                    prefix = f.read(14)
+                    if prefix == b"pipen-symlink:" or prefix.startswith(b"symlink:"):
+                        dest = (
+                            (prefix + f.read())
+                            .decode("utf-8")
+                            .removeprefix("symlink:")
+                            .removeprefix("pipen-symlink:")
+                        )
+                    else:
+                        dest = None
+            except OSError:  # pragma: no cover
+                dest = None
+
+            if dest is not None:
+                dpath = PanPath(dest)
+                if isinstance(dpath, CloudPath):
+                    if not await dpath.a_is_dir():
+                        return lst.st_mtime  # pragma: no cover
+                    mtime = 0.0
+                    async for file in dpath.a_iterdir():
+                        mtime = max(mtime, await get_mtime(file, dir_depth - 1))
+                    return mtime
+
+                if not dpath.is_dir():
+                    return lst.st_mtime
+
+                mtime = 0.0
+                with os.scandir(dpath) as entries:
+                    for entry in entries:
+                        mtime = max(
+                            mtime, await _get_mtime_local(entry.path, dir_depth - 1)
+                        )
+                return mtime
+
+        return lst.st_mtime
+
+    if not stat.S_ISDIR(mode):  # pragma: no cover
+        return lst.st_mtime
+
+    mtime = 0.0
+    with os.scandir(path) as entries:
+        for entry in entries:
+            mtime = max(mtime, await _get_mtime_local(entry.path, dir_depth - 1))
+    return mtime
+
+
 async def get_mtime(
     path: str | Path,  # type: ignore
     dir_depth: int = 1,
@@ -513,15 +602,15 @@ async def get_mtime(
         The last modification time of path
     """
     path = getattr(path, "path", path)
+    if not isinstance(path, (Path, CloudPath)):
+        path = PanPath(path)  # type: ignore[assignment,abstract]
+
+    if _is_local_path(path):
+        return await _get_mtime_local(path, dir_depth)
 
     mtime = 0.0
-    path: Path = PanPath(path)  # type: ignore[assignment,abstract]
     if not await path.a_exists():
-        return mtime
-
-    if isinstance(path, LocalPath) and path.is_char_device():
-        # /dev/null or other character devices don't have a meaningful mtime
-        return 0.0
+        return mtime  # pragma: no cover
 
     # If it is not any kind of symlink
     if not await path_is_symlink(path):  # type: ignore[arg-type]
@@ -529,21 +618,10 @@ async def get_mtime(
             out = (await path.a_stat()).st_mtime
             return out.timestamp() if isinstance(out, datetime) else out
 
-        async for file in path.a_iterdir():
+        async for file in path.a_iterdir():  # pragma: no cover
             mtime = max(mtime, await get_mtime(file, dir_depth - 1))
 
-        return mtime
-
-    # It is a real symlink
-    if isinstance(path, LocalPath) and await path.a_is_symlink():
-        if dir_depth == 0 or not await path.a_is_dir():
-            out = (await path.a_stat(follow_symlinks=False)).st_mtime
-            return out.timestamp() if isinstance(out, datetime) else out
-
-        async for file in path.a_iterdir():
-            mtime = max(mtime, await get_mtime(file, dir_depth - 1))
-
-        return mtime
+        return mtime  # pragma: no cover
 
     # Fake symlink
     dest = (
@@ -891,6 +969,9 @@ def path_is_symlink_sync(path: PanPath) -> bool:
     except Exception:  # pragma: no cover
         return False
 
+    if path_stat.st_mode is not None and not stat.S_ISREG(path_stat.st_mode):
+        return False
+
     if path_stat.st_size > 4096 or path_stat.st_size < 8:
         return False
 
@@ -916,9 +997,28 @@ async def path_is_symlink(path: PanPath) -> bool:
         True if the path is a symlink, otherwise False
     """
     path = getattr(path, "path", path)
+    if _is_local_path(path):
+        try:
+            lst = os.lstat(path)
+        except OSError:
+            return False
+
+        if stat.S_ISLNK(lst.st_mode):
+            return True
+
+        if not stat.S_ISREG(lst.st_mode) or lst.st_size > 4096 or lst.st_size < 8:
+            return False
+
+        try:
+            with open(path, "rb") as f:
+                prefix = f.read(14)
+                return prefix == b"pipen-symlink:" or prefix.startswith(b"symlink:")
+        except OSError:  # pragma: no cover
+            return False
+
     if isinstance(path, Path):
         if await path.a_is_symlink():
-            return True
+            return True  # pragma: no cover
 
     if not await path.a_exists():  # type: ignore[union-attr]
         return False
@@ -937,7 +1037,7 @@ async def path_is_symlink(path: PanPath) -> bool:
         async with path.a_open("rb") as f:  # type: ignore[union-attr]
             prefix = await f.read(14)
             return prefix == b"pipen-symlink:" or prefix.startswith(b"symlink:")
-    except Exception:
+    except Exception:  # pragma: no cover
         # If we cannot read the file, it is not a symlink
         return False
 
