@@ -548,7 +548,7 @@ async def _get_mtime_local(path: Path | str, dir_depth: int) -> float:
                         )
                     else:
                         dest = None
-            except OSError:  # pragma: no cover
+            except (OSError, UnicodeDecodeError):
                 dest = None
 
             if dest is not None:

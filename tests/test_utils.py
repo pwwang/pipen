@@ -406,3 +406,16 @@ async def test_get_mtime_local_symlinks_and_fake_symlinks(tmp_path):
 
     # String path -> works without pre-wrapping in PanPath
     assert await get_mtime(str(target_file)) == os.lstat(target_file).st_mtime
+
+
+async def test_get_mtime_corrupt_fake_symlink_does_not_raise(tmp_path):
+    import os
+
+    corrupt = tmp_path / "corrupt_fake_link"
+    corrupt.write_bytes(b"pipen-symlink:" + b"\xff\xfe\x80\x81")
+
+    # The corrupt payload is treated as a plain file: no exception, own mtime.
+    assert await get_mtime(PanPath(corrupt), 1) == os.stat(corrupt).st_mtime
+
+    # It is still recognized as a fake symlink by its prefix.
+    assert await path_is_symlink(PanPath(corrupt)) is True
