@@ -49,6 +49,27 @@ If a process is an export process, the output files are saved to the output dire
 
 ![Architecture diagram showing how pipen runs pipelines on Google Cloud Batch, with pipeline definitions uploaded to cloud storage and jobs submitted as batch jobs with automatic status tracking.](./pipen-cloud1.png)
 
+!!! warning "A cloud output path must be written with a cloud-aware tool"
+
+    `gs://...` is not a filesystem path. A plain shell redirect cannot create it:
+
+    ```bash
+    echo hello > gs://mybucket/out.txt
+    # bash: gs://mybucket/out.txt: No such file or directory
+    ```
+
+    When the job runs locally but its output lives on the cloud (a cloud
+    `workdir` or `outdir`), the script must use a cloud-aware writer, for
+    example `cloudsh`:
+
+    ```bash
+    echo hello | cloudsh sink {{out.outfile}}
+    ```
+
+    This only applies when the job runs on the local machine. Jobs that run on
+    the cloud (e.g. with the `gbatch` scheduler) see the bucket mounted, so
+    plain redirection works there.
+
 ## Run the pipeline on the cloud
 
 Currently, `pipen` only supports running the pipeline on the cloud with google batch jobs.
