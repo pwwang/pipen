@@ -37,7 +37,10 @@ Send the jobs to run in a container (Docker/Podman/Apptainer).
 The `scheduler_opts` will be used to construct the container command.
 
 They include:
-- `image`: The container image to use.
+- `image`: The container image to use. **Use an absolute path.** The job wrapper
+  is a shebang line executed with the job's metadir as the working directory, so a
+  relative image name cannot be resolved and the job dies with
+  `Error: job seems to fail before running` (job rc `-3`).
 - `entrypoint`: The entrypoint of the container to run the wrapped job script. If not specified, the default entrypoint `/bin/sh` will be used.
 - `bin`: The container command to use. If not specified, it will use `docker`.
 - `volumes`: A list of volumes to mount to the container. The default volumes are:
@@ -47,6 +50,23 @@ They include:
 - `remove`: Whether to remove the container after the job is done. Default is `True`. Only supported by Docker and Podman.
 - `user`: The user to run the container as. Default is the current user. Only supported by Docker and Podman.
 - `bin_args`: Additional arguments to pass to the container command. For example, `{"bin_args": ["--privileged"]}` will run the container in privileged mode. Only supported by Docker and Podman.
+
+!!! note "Apptainer sandbox images need a runscript"
+
+    `apptainer run <image> <command> ...` passes the trailing arguments to the
+    image's **runscript**. An image without one falls back to `/bin/sh` and
+    treats the command as a script path, which fails with a confusing
+    `syntax error: unexpected "("`.
+
+    Images pulled with `apptainer pull docker://...` get a runscript generated
+    from the image's `Entrypoint`/`Cmd`, so this only affects hand-built
+    sandboxes or rootfs directories. For those, add an executable
+    `<sandbox>/.singularity.d/runscript`:
+
+    ```sh
+    #!/bin/sh
+    exec "$@"
+    ```
 
 ### `gbatch`
 
