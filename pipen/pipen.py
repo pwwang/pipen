@@ -14,6 +14,7 @@ from rich.text import Text
 from simpleconf import ProfileConfig
 from varname import varname, VarnameException
 from panpath import PanPath
+from xqute import JobStatus
 
 from .defaults import CONFIG, CONFIG_FILES
 from .exceptions import (
@@ -33,6 +34,50 @@ from .utils import (
     logger,
     pipen_banner,
 )
+
+
+_MAX_STDERR_CHARS = 4000
+
+
+async def _log_failed_job_stderr(proc_obj: Proc) -> None:
+    """Log the stderr of a process's failed jobs for diagnostics.
+
+    xqute writes each job's stderr (submit failures included) to the job's
+    metadata directory, but it is otherwise never surfaced to the operator.
+    This is best effort only: the file may be missing, unreadable, or not
+    synced yet for cloud paths, so it never raises.
+
+    Args:
+        proc_obj: The process whose failed jobs' stderr should be logged.
+    """
+    for job in proc_obj.jobs:
+        if job._status == JobStatus.FINISHED:
+            continue
+
+        try:
+            stderr_file = job.stderr_file
+            stderr = await stderr_file.a_read_text()
+        except Exception:
+            continue
+
+        if not stderr:
+            continue
+
+        # Keep the tail: tracebacks end with the exception type and message,
+        # which is the actual cause the operator needs.
+        if len(stderr) > _MAX_STDERR_CHARS:
+            stderr = (
+                f"... (truncated to the last {_MAX_STDERR_CHARS} chars)\n"
+                + stderr[-_MAX_STDERR_CHARS:]
+            )
+
+        proc_obj.log(
+            "error",
+            "Failed job #%s stderr (%s):\n%s",
+            job.index,
+            stderr_file,
+            stderr.rstrip(),
+        )
 
 
 class Pipen:
@@ -200,6 +245,7 @@ class Pipen:
                     self.pbar.update_proc_done()
                 else:
                     self.pbar.update_proc_error()
+                    await _log_failed_job_stderr(proc_obj)
                     succeeded = False
                     break
                 proc_obj.gc()
