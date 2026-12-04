@@ -70,6 +70,44 @@ If a process is an export process, the output files are saved to the output dire
     the cloud (e.g. with the `gbatch` scheduler) see the bucket mounted, so
     plain redirection works there.
 
+!!! tip "Alternative: let `pipen-gcs` download and upload the files for you"
+
+    If you would rather not write cloud-aware commands in every script, the
+    [`pipen-gcs`][5] plugin handles it instead. It works with a **local**
+    `workdir`, downloads cloud input files to a local cache, and uploads the
+    output files back, so job scripts can treat both as ordinary local paths:
+
+    ```python
+    from pipen import Pipen, Proc
+    import pipen_gcs  # import to enable the plugin
+
+
+    class MyProc(Proc):
+        input = "infile:file"
+        input_data = ["gs://mybucket/path/to/file"]
+        output = "outfile:file:{{in.infile.name}}.out"
+        # both paths are local at run time
+        script = "cat {{in.infile}} > {{out.outfile}}"
+
+
+    class MyPipen(Pipen):
+        starts = MyProc
+
+
+    # working directory is local; outdir may be local or a cloud path
+    MyPipen(workdir="./.pipen", outdir="./myoutput").run()
+    ```
+
+    The trade-off:
+
+    - `pipen-gcs` requires a **local** `workdir` — it raises
+      `NotALocalPathError` when the workdir is a cloud path.
+    - Set the cache with `plugin_opts={"gcs_cache": "/tmp"}`.
+    - A job gets a full local copy of its inputs, which keeps the script simple
+      but costs transfer time and disk space for large data.
+    - `cloudsh` streams instead of copying, so it remains preferable for very
+      large files or when a job should read and write the bucket directly.
+
 ## Run the pipeline on the cloud
 
 Currently, `pipen` only supports running the pipeline on the cloud with google batch jobs.
@@ -123,3 +161,4 @@ As shown in the following figure, the pipeline is run on the cloud platform, and
 [2]: https://github.com/pwwang/yunpath
 [3]: https://github.com/drivendataorg/cloudpathlib
 [4]: https://cloudpathlib.drivendata.org/stable/caching/
+[5]: https://github.com/pwwang/pipen-gcs
