@@ -1,5 +1,17 @@
 # Change Log
 
+## 1.3.0
+
+- fix: support xqute 2.3.0, cleaning up scheduler and task state and cancelling sibling job-preparation batches on errors
+- perf: use local fast paths for filesystem and cache checks
+- fix: do not mask the original error when scheduler teardown fails
+- fix: treat a corrupt fake-symlink marker as a plain file instead of crashing
+- test: guard the gbatch mount rules and simulate the sge, container and ssh schedulers
+- test: pin workdir/outdir path placement for every cloud combination
+- docs: note that a cloud output path needs a cloud-aware writer or pipen-gcs
+- docs(container): document image paths and the apptainer runscript requirement
+- chore: update dependencies
+
 ## 1.2.4
 
 - docs: correct the cache description and drop two options that were never implemented
