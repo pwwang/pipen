@@ -37,10 +37,10 @@ Send the jobs to run in a container (Docker/Podman/Apptainer).
 The `scheduler_opts` will be used to construct the container command.
 
 They include:
-- `image`: The container image to use. **Use an absolute path.** The job wrapper
-  is a shebang line executed with the job's metadir as the working directory, so a
-  relative image name cannot be resolved and the job dies with
-  `Error: job seems to fail before running` (job rc `-3`).
+- `image`: The container image to use. A relative path resolves against the
+  working directory of the process that **launches** the pipeline, not the job's
+  own directory, because the job command is started without changing cwd. Use an
+  absolute path unless you know that directory.
 - `entrypoint`: The entrypoint of the container to run the wrapped job script. If not specified, the default entrypoint `/bin/sh` will be used.
 - `bin`: The container command to use. If not specified, it will use `docker`.
 - `volumes`: A list of volumes to mount to the container. The default volumes are:
