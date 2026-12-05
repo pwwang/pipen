@@ -4904,7 +4904,7 @@ requires-dist = [
     { name = "pipda", specifier = ">=0.13,<1" },
     { name = "python-simpleconf", extras = ["toml"], specifier = ">=0.9,<1" },
     { name = "varname", specifier = ">=1.0" },
-    { name = "xqute", specifier = ">=2.0,<3" },
+    { name = "xqute", specifier = ">=2.3,<3" },
 ]
 
 [package.metadata.requires-dev]
