@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.3.1
+
+- fix: require `xqute>=2.3`, since pipen calls `Scheduler.post_init`, which only exists from xqute 2.3.0; the old `>=2.0` floor let a resolver pin 2.2.x and every pipeline then failed with `AttributeError: 'LocalScheduler' object has no attribute 'post_init'`
+- fix: build the docs on pull requests and deploy them only from `master`; the deploy step force-pushes `gh-pages`, so every PR was rewriting the published site
+- docs: state the cloud-writer rule per scheduler, including that `gbatch` mounts the bucket and needs plain redirection rather than `cloudsh`, and that `pipen-gcs` and `gbatch` are mutually exclusive
+
 ## 1.3.0
 
 - fix: support xqute 2.3.0, cleaning up scheduler and task state and cancelling sibling job-preparation batches on errors
