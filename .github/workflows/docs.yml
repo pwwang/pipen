@@ -2,10 +2,16 @@ name: Build Docs
 
 on: [push, pull_request]
 
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docs:
     runs-on: ubuntu-24.04
-    # if: github.ref == 'refs/heads/master'
     strategy:
       matrix:
         python-version: ["3.12"]
@@ -25,5 +31,10 @@ jobs:
           cp ../CONTRIBUTING.md CONTRIBUTING.md
           cp ../pipen.png pipen.png
           cd ..
-          uv run mkdocs gh-deploy --clean --force
         if: success()
+      - name: Build docs
+        run: uv run mkdocs build
+        if: github.event_name != 'push' || github.ref != 'refs/heads/master'
+      - name: Deploy docs
+        run: uv run mkdocs gh-deploy --clean --force
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
