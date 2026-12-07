@@ -1,0 +1,59 @@
+12-06 23:27:34 I core                      _____________________________________   __
+12-06 23:27:34 I core                      ___  __ \___  _/__  __ \__  ____/__  | / /
+12-06 23:27:34 I core                      __  /_/ /__  / __  /_/ /_  __/  __   |/ /
+12-06 23:27:34 I core                      _  ____/__/ /  _  ____/_  /___  _  /|  /
+12-06 23:27:34 I core                      /_/     /___/  /_/     /_____/  /_/ |_/
+12-06 23:27:34 I core
+12-06 23:27:34 I core                                  version: 1.3.1
+12-06 23:27:34 I core
+12-06 23:27:34 I core    ╔═════════════════════════════════════════════════════════════════════════╗
+12-06 23:27:34 I core    ║                              CACHEPIPELINE                              ║
+12-06 23:27:34 I core    ╚═════════════════════════════════════════════════════════════════════════╝
+12-06 23:27:34 I core    # procs         : 4
+12-06 23:27:34 I core    profile         : default
+12-06 23:27:34 I core    outdir          : CachePipeline-output
+12-06 23:27:34 I core    cache           : True
+12-06 23:27:34 I core    dirsig          : 1
+12-06 23:27:34 I core    error_strategy  : ignore
+12-06 23:27:34 I core    forks           : 32
+12-06 23:27:34 I core    lang            : bash
+12-06 23:27:34 I core    loglevel        : info
+12-06 23:27:34 I core    num_retries     : 3
+12-06 23:27:34 I core    scheduler       : local
+12-06 23:27:34 I core    submission_batch: None
+12-06 23:27:34 I core    template        : liquid
+12-06 23:27:34 I core    workdir         : /tmp/bench_v131/work/wd_s5_scope/CachePipeline
+12-06 23:27:34 I core    Initializing plugins ...
+12-06 23:27:34 I core
+12-06 23:27:34 I core    ╭───────────────────────────────── Read ──────────────────────────────────╮
+12-06 23:27:34 I core    │ read each input file                                                    │
+12-06 23:27:34 I core    ╰─────────────────────────────────────────────────────────────────────────╯
+12-06 23:27:34 I core    Read: workdir: '/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Read'
+12-06 23:27:34 I core    Read: <<< [START]
+12-06 23:27:34 I core    Read: >>> ['Mid', 'Side']
+12-06 23:27:34 I core    Read: Cached jobs: 0-7
+12-06 23:27:34 I core
+12-06 23:27:34 I core    ╭────────────────────────────────── Mid ──────────────────────────────────╮
+12-06 23:27:34 I core    │ mid branch                                                              │
+12-06 23:27:34 I core    ╰─────────────────────────────────────────────────────────────────────────╯
+12-06 23:27:34 I core    Mid: workdir: '/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid'
+12-06 23:27:34 I core    Mid: <<< ['Read']
+12-06 23:27:34 I core    Mid: >>> ['Agg']
+12-06 23:27:34 I core    Mid: Cached jobs: 0-7
+12-06 23:27:34 I core
+12-06 23:27:34 I core    ╭───────────────────────────────── Side ──────────────────────────────────╮
+12-06 23:27:34 I core    │ sibling branch (unrelated to Mid)                                       │
+12-06 23:27:34 I core    ╰─────────────────────────────────────────────────────────────────────────╯
+12-06 23:27:34 I core    Side: workdir: '/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Side'
+12-06 23:27:34 I core    Side: <<< ['Read']
+12-06 23:27:34 I core    Side: >>> ['Agg']
+12-06 23:27:36 I core    Side: Cached jobs: 0-7
+12-06 23:27:36 I core
+12-06 23:27:36 I core    ╭══════════════════════════════════ Agg ══════════════════════════════════╮
+12-06 23:27:36 I core    ║ aggregate both branches                                                 ║
+12-06 23:27:36 I core    ╰═════════════════════════════════════════════════════════════════════════╯
+12-06 23:27:36 I core    Agg: workdir: '/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Agg'
+12-06 23:27:36 I core    Agg: <<< ['Mid', 'Side']
+12-06 23:27:36 I core    Agg: >>> [END]
+12-06 23:27:36 I core    Agg: Cached jobs: 0
+12-06 23:27:37 I core

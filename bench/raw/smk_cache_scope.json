@@ -1,10 +1,11 @@
 {
+  "n": 8,
   "phases": [
     {
       "tag": "smk_s5_r1_cold",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile",
       "rc": 0,
-      "wall_sec": 1.829,
+      "wall_sec": 1.604,
       "jobs_executed": 25,
       "jobs_by_proc": {
         "Read": 8,
@@ -24,6 +25,10 @@
         "Read in{i}.txt",
         "Read in{i}.txt",
         "Side r-in{i}.txt",
+        "Side r-in{i}.txt",
+        "Mid r-in{i}.txt",
+        "Side r-in{i}.txt",
+        "Mid r-in{i}.txt",
         "Mid r-in{i}.txt",
         "Mid r-in{i}.txt",
         "Side r-in{i}.txt",
@@ -35,71 +40,75 @@
         "Side r-in{i}.txt",
         "Side r-in{i}.txt",
         "Mid r-in{i}.txt",
-        "Side r-in{i}.txt",
-        "Mid r-in{i}.txt",
-        "Mid r-in{i}.txt",
-        "Side r-in{i}.txt",
         "Agg agg"
       ],
-      "peak_tree_rss_mb": 77.4,
-      "rss_samples": 36,
+      "peak_tree_rss_mb": 81.2,
+      "rss_samples": 31,
       "loadavg_before": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.33",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r1_cold.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r1_cold.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 1,
-      "note": "fresh workdir"
+      "note": "fresh workdir",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r1_cold.txt",
+      "agg_sha256": "5fdaed2c04ad9f802f953ab410a56e8ace6ec426321b2ddd6699145b785dc0d0",
+      "agg_bytes": 189,
+      "agg_note": null
     },
     {
       "tag": "smk_s5_r2_rerun",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile",
       "rc": 0,
-      "wall_sec": 0.712,
+      "wall_sec": 0.465,
       "jobs_executed": 0,
       "jobs_by_proc": {},
       "jobs_from_log_all": 0,
       "jobs_from_log_excl_target_rule": 0,
       "executed_detail": [],
-      "peak_tree_rss_mb": 77.2,
-      "rss_samples": 14,
+      "peak_tree_rss_mb": 78.4,
+      "rss_samples": 9,
       "loadavg_before": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r2_rerun.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r2_rerun.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 2,
-      "note": "nothing changed"
+      "note": "nothing changed",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r2_rerun.txt",
+      "agg_sha256": "5fdaed2c04ad9f802f953ab410a56e8ace6ec426321b2ddd6699145b785dc0d0",
+      "agg_bytes": 189,
+      "agg_note": null
     },
     {
       "tag": "smk_s5_r3_input4_changed",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile",
       "rc": 0,
-      "wall_sec": 1.779,
+      "wall_sec": 1.552,
       "jobs_executed": 4,
       "jobs_by_proc": {
         "Read": 1,
@@ -115,33 +124,37 @@
         "Mid r-in{i}.txt",
         "Agg agg"
       ],
-      "peak_tree_rss_mb": 77.5,
-      "rss_samples": 35,
+      "peak_tree_rss_mb": 78.2,
+      "rss_samples": 30,
       "loadavg_before": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r3_input4_changed.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r3_input4_changed.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 3,
-      "note": "in4.txt content rewritten"
+      "note": "in4.txt content rewritten",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r3_input4_changed.txt",
+      "agg_sha256": "eaf9a7020fe839fc1e094ba96f8b03bff7e2582e51323c255ad22c797419a76f",
+      "agg_bytes": 189,
+      "agg_note": null
     },
     {
       "tag": "smk_s5_r4_mid_script_changed",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile",
       "rc": 0,
-      "wall_sec": 1.778,
+      "wall_sec": 1.499,
       "jobs_executed": 9,
       "jobs_by_proc": {
         "Mid": 8,
@@ -160,93 +173,105 @@
         "Mid r-in{i}.txt",
         "Agg agg"
       ],
-      "peak_tree_rss_mb": 80.6,
-      "rss_samples": 35,
+      "peak_tree_rss_mb": 78.7,
+      "rss_samples": 29,
       "loadavg_before": [
-        "4.42",
-        "4.52",
-        "4.40"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.47",
-        "4.52",
-        "4.41"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r4_mid_script_changed.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r4_mid_script_changed.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 4,
-      "note": "mid rule shell A -> B, default --rerun-triggers"
+      "note": "mid rule shell A -> B, default --rerun-triggers",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r4_mid_script_changed.txt",
+      "agg_sha256": "5cd240789bfdf0b4c1320eb9984f5a3484f9bcb2845f0bece0fc5584c4766755",
+      "agg_bytes": 189,
+      "agg_note": null
     },
     {
       "tag": "smk_s5_r4b_mid_script_changed_mtime_trigger",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile --rerun-triggers mtime",
       "rc": 0,
-      "wall_sec": 0.762,
+      "wall_sec": 0.517,
       "jobs_executed": 0,
       "jobs_by_proc": {},
       "jobs_from_log_all": 0,
       "jobs_from_log_excl_target_rule": 0,
       "executed_detail": [],
-      "peak_tree_rss_mb": 76.8,
-      "rss_samples": 15,
+      "peak_tree_rss_mb": 78.0,
+      "rss_samples": 10,
       "loadavg_before": [
-        "4.47",
-        "4.52",
-        "4.41"
+        "1.30",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.47",
-        "4.52",
-        "4.41"
+        "1.28",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r4b_mid_script_changed_mtime_trigger.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r4b_mid_script_changed_mtime_trigger.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 5,
-      "note": "same as r4 but --rerun-triggers mtime (traditional Snakemake)"
+      "note": "same as r4 but --rerun-triggers mtime (traditional Snakemake)",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r4b_mid_script_changed_mtime_trigger.txt",
+      "agg_sha256": "5cd240789bfdf0b4c1320eb9984f5a3484f9bcb2845f0bece0fc5584c4766755",
+      "agg_bytes": 189,
+      "agg_note": null
     },
     {
       "tag": "smk_s5_r5_rerun",
       "cmd": "/home/pwwang/bench/smk/bin/snakemake --cores 32 -s /mnt/f/E/hermes-workspace/pipen/bench/smk_cache/Snakefile",
       "rc": 0,
-      "wall_sec": 0.762,
+      "wall_sec": 0.517,
       "jobs_executed": 0,
       "jobs_by_proc": {},
       "jobs_from_log_all": 0,
       "jobs_from_log_excl_target_rule": 0,
       "executed_detail": [],
-      "peak_tree_rss_mb": 76.9,
-      "rss_samples": 15,
+      "peak_tree_rss_mb": 78.0,
+      "rss_samples": 10,
       "loadavg_before": [
-        "4.47",
-        "4.52",
-        "4.41"
+        "1.28",
+        "0.96",
+        "0.67"
       ],
       "loadavg_after": [
-        "4.47",
-        "4.52",
-        "4.41"
+        "1.28",
+        "0.96",
+        "0.67"
       ],
-      "marker_log": "/home/pwwang/bench/out/marker_smk_s5_scope.log",
-      "log": "/home/pwwang/bench/out/logs_smk/smk_s5_r5_rerun.log",
-      "workdir": "/home/pwwang/bench/smkw_s5_scope",
+      "marker_log": "/tmp/bench_v131/out/markers/marker_smk_s5_scope.log",
+      "log": "/tmp/bench_v131/out/logs_smk/smk_s5_r5_rerun.log",
+      "workdir": "/tmp/bench_v131/work/smkw_s5_scope",
       "step": "5_caching_scope",
       "n": 8,
       "forks": 32,
       "cache": true,
       "rep": 6,
-      "note": "nothing changed (variant stays B)"
+      "note": "nothing changed (variant stays B)",
+      "agg_file": "/tmp/bench_v131/out/artefacts/agg_smk_cache_r5_rerun.txt",
+      "agg_sha256": "5cd240789bfdf0b4c1320eb9984f5a3484f9bcb2845f0bece0fc5584c4766755",
+      "agg_bytes": 189,
+      "agg_note": null
     }
   ],
-  "modified_input": "/home/pwwang/bench/smkw_s5_scope/inputs/in4.txt",
+  "modified_input": "/tmp/bench_v131/work/smkw_s5_scope/inputs/in4.txt",
   "modified_input_content": "line4-v2\n"
 }

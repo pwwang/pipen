@@ -1,0 +1,168 @@
+{
+  "records": [
+    {
+      "batch": "default(8)",
+      "rep": 1,
+      "rc": 0,
+      "wall": 8.466,
+      "run_sec": 7.993,
+      "marker_lines": 1002,
+      "peak_concurrent": 9,
+      "mean_concurrent": 3.39,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": "default(8)",
+      "rep": 2,
+      "rc": 0,
+      "wall": 8.375,
+      "run_sec": 7.938,
+      "marker_lines": 1002,
+      "peak_concurrent": 8,
+      "mean_concurrent": 3.41,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": "default(8)",
+      "rep": 3,
+      "rc": 0,
+      "wall": 8.46,
+      "run_sec": 8.02,
+      "marker_lines": 1002,
+      "peak_concurrent": 8,
+      "mean_concurrent": 3.4,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 32,
+      "rep": 1,
+      "rc": 0,
+      "wall": 4.632,
+      "run_sec": 4.214,
+      "marker_lines": 1002,
+      "peak_concurrent": 17,
+      "mean_concurrent": 7.55,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 32,
+      "rep": 2,
+      "rc": 0,
+      "wall": 4.5,
+      "run_sec": 4.077,
+      "marker_lines": 1002,
+      "peak_concurrent": 17,
+      "mean_concurrent": 7.72,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 32,
+      "rep": 3,
+      "rc": 0,
+      "wall": 4.525,
+      "run_sec": 4.106,
+      "marker_lines": 1002,
+      "peak_concurrent": 20,
+      "mean_concurrent": 7.71,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 64,
+      "rep": 1,
+      "rc": 0,
+      "wall": 4.233,
+      "run_sec": 3.84,
+      "marker_lines": 1002,
+      "peak_concurrent": 22,
+      "mean_concurrent": 8.24,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 64,
+      "rep": 2,
+      "rc": 0,
+      "wall": 4.496,
+      "run_sec": 4.071,
+      "marker_lines": 1002,
+      "peak_concurrent": 20,
+      "mean_concurrent": 7.73,
+      "agg_exists": false,
+      "agg_bytes": null
+    },
+    {
+      "batch": 64,
+      "rep": 3,
+      "rc": 0,
+      "wall": 4.333,
+      "run_sec": 3.913,
+      "marker_lines": 1002,
+      "peak_concurrent": 20,
+      "mean_concurrent": 7.99,
+      "agg_exists": false,
+      "agg_bytes": null
+    }
+  ],
+  "summary": {
+    "default(8)": {
+      "wall_median": 8.46,
+      "wall_all": [
+        8.466,
+        8.375,
+        8.46
+      ],
+      "peak": [
+        9,
+        8,
+        8
+      ],
+      "mean_concurrent": [
+        3.39,
+        3.41,
+        3.4
+      ]
+    },
+    "32": {
+      "wall_median": 4.525,
+      "wall_all": [
+        4.632,
+        4.5,
+        4.525
+      ],
+      "peak": [
+        17,
+        17,
+        20
+      ],
+      "mean_concurrent": [
+        7.55,
+        7.72,
+        7.71
+      ]
+    },
+    "64": {
+      "wall_median": 4.333,
+      "wall_all": [
+        4.233,
+        4.496,
+        4.333
+      ],
+      "peak": [
+        22,
+        20,
+        20
+      ],
+      "mean_concurrent": [
+        8.24,
+        7.73,
+        7.99
+      ]
+    }
+  }
+}

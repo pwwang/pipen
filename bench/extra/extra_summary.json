@@ -1,0 +1,303 @@
+{
+  "conc100": {
+    "f1": [
+      {
+        "tag": "n100_f1_r1",
+        "rc": 0,
+        "wall": 11.299,
+        "run_sec": 10.858,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625039.111254 last_end=1796625049.658927 span=10.548s\npeak_concurrent_jobs=1\nmean_concurrent_jobs=0.49\nsum_job_durations=5.159s\njob_duration_s: min=0.0514 median=0.0515 max=0.0527\nstart_spread=10.496s  (first job start delayed by 0.000s after the earliest)"
+      },
+      {
+        "tag": "n100_f1_r2",
+        "rc": 0,
+        "wall": 11.259,
+        "run_sec": 10.82,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625052.712543 last_end=1796625063.211776 span=10.499s\npeak_concurrent_jobs=1\nmean_concurrent_jobs=0.49\nsum_job_durations=5.150s\njob_duration_s: min=0.0513 median=0.0515 max=0.0520\nstart_spread=10.448s  (first job start delayed by 0.000s after the earliest)"
+      },
+      {
+        "tag": "n100_f1_r3",
+        "rc": 0,
+        "wall": 11.257,
+        "run_sec": 10.835,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625066.135346 last_end=1796625080.251360 span=14.116s\npeak_concurrent_jobs=1\nmean_concurrent_jobs=0.62\nsum_job_durations=8.743s\njob_duration_s: min=0.0513 median=0.0516 max=3.6361\nstart_spread=14.065s  (first job start delayed by 0.000s after the earliest)"
+      }
+    ],
+    "f32": [
+      {
+        "tag": "n100_f32_r1",
+        "rc": 0,
+        "wall": 2.224,
+        "run_sec": 1.789,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625050.447872 last_end=1796625051.909727 span=1.462s\npeak_concurrent_jobs=8\nmean_concurrent_jobs=3.52\nsum_job_durations=5.141s\njob_duration_s: min=0.0512 median=0.0514 max=0.0523\nstart_spread=1.410s  (first job start delayed by 0.000s after the earliest)"
+      },
+      {
+        "tag": "n100_f32_r2",
+        "rc": 0,
+        "wall": 2.155,
+        "run_sec": 1.717,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625063.969027 last_end=1796625065.372076 span=1.403s\npeak_concurrent_jobs=8\nmean_concurrent_jobs=3.67\nsum_job_durations=5.147s\njob_duration_s: min=0.0511 median=0.0514 max=0.0522\nstart_spread=1.352s  (first job start delayed by 0.000s after the earliest)"
+      },
+      {
+        "tag": "n100_f32_r3",
+        "rc": 0,
+        "wall": 2.222,
+        "run_sec": 1.805,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625081.077663 last_end=1796625082.502712 span=1.425s\npeak_concurrent_jobs=8\nmean_concurrent_jobs=3.61\nsum_job_durations=5.143s\njob_duration_s: min=0.0512 median=0.0514 max=0.0522\nstart_spread=1.374s  (first job start delayed by 0.000s after the earliest)"
+      }
+    ]
+  },
+  "conc100_median_f1": 11.259,
+  "conc100_median_f32": 2.222,
+  "conc100_speedup": 5.07,
+  "touch_test": [
+    {
+      "tag": "t0_cold",
+      "rc": 0,
+      "wall": 1.074,
+      "jobs": 25,
+      "by_proc": {
+        "Read": 8,
+        "Mid": 8,
+        "Side": 8,
+        "Agg": 1
+      },
+      "cached_lines": []
+    },
+    {
+      "tag": "t1_control_before",
+      "rc": 0,
+      "wall": 0.917,
+      "jobs": 0,
+      "by_proc": {},
+      "cached_lines": [
+        "Read: Cached jobs: 0-7",
+        "Mid: Cached jobs: 0-7",
+        "Side: Cached jobs: 0-7",
+        "Agg: Cached jobs: 0"
+      ]
+    },
+    {
+      "tag": "t2_after_touch",
+      "rc": 0,
+      "wall": 0.993,
+      "jobs": 4,
+      "by_proc": {
+        "Read": 1,
+        "Mid": 1,
+        "Side": 1,
+        "Agg": 1
+      },
+      "cached_lines": [
+        "Read: Cached jobs: 0-3, 5-7",
+        "Mid: Cached jobs: 0-3, 5-7",
+        "Side: Cached jobs: 0-3, 5-7"
+      ]
+    },
+    {
+      "tag": "t3_after_content",
+      "rc": 0,
+      "wall": 0.961,
+      "jobs": 4,
+      "by_proc": {
+        "Read": 1,
+        "Mid": 1,
+        "Side": 1,
+        "Agg": 1
+      },
+      "cached_lines": [
+        "Read: Cached jobs: 0-3, 5-7",
+        "Mid: Cached jobs: 0-3, 5-7",
+        "Side: Cached jobs: 0-3, 5-7"
+      ]
+    },
+    {
+      "tag": "t4_control_after",
+      "rc": 0,
+      "wall": 0.99,
+      "jobs": 0,
+      "by_proc": {},
+      "cached_lines": [
+        "Read: Cached jobs: 0-7",
+        "Mid: Cached jobs: 0-7",
+        "Side: Cached jobs: 0-7",
+        "Agg: Cached jobs: 0"
+      ]
+    }
+  ],
+  "warm_bench": {
+    "8": {
+      "cold": {
+        "tag": "n8_cold",
+        "rc": 0,
+        "wall": 1.031,
+        "jobs": 25,
+        "by_proc": {
+          "Read": 8,
+          "Mid": 8,
+          "Side": 8,
+          "Agg": 1
+        },
+        "cached_lines": []
+      },
+      "warms": [
+        {
+          "tag": "n8_warm1",
+          "rc": 0,
+          "wall": 0.929,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-7",
+            "Mid: Cached jobs: 0-7",
+            "Side: Cached jobs: 0-7",
+            "Agg: Cached jobs: 0"
+          ]
+        },
+        {
+          "tag": "n8_warm2",
+          "rc": 0,
+          "wall": 0.919,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-7",
+            "Mid: Cached jobs: 0-7",
+            "Side: Cached jobs: 0-7",
+            "Agg: Cached jobs: 0"
+          ]
+        },
+        {
+          "tag": "n8_warm3",
+          "rc": 0,
+          "wall": 0.928,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-7",
+            "Mid: Cached jobs: 0-7",
+            "Side: Cached jobs: 0-7",
+            "Agg: Cached jobs: 0"
+          ]
+        }
+      ],
+      "warm_median": 0.928
+    },
+    "100": {
+      "cold": {
+        "tag": "n100_cold",
+        "rc": 0,
+        "wall": 5.294,
+        "jobs": 301,
+        "by_proc": {
+          "Read": 100,
+          "Mid": 100,
+          "Side": 100,
+          "Agg": 1
+        },
+        "cached_lines": []
+      },
+      "warms": [
+        {
+          "tag": "n100_warm1",
+          "rc": 0,
+          "wall": 1.029,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-99",
+            "Mid: Cached jobs: 0-99",
+            "Side: Cached jobs: 0-99",
+            "Agg: Cached jobs: 0"
+          ]
+        },
+        {
+          "tag": "n100_warm2",
+          "rc": 0,
+          "wall": 0.908,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-99",
+            "Mid: Cached jobs: 0-99",
+            "Side: Cached jobs: 0-99",
+            "Agg: Cached jobs: 0"
+          ]
+        },
+        {
+          "tag": "n100_warm3",
+          "rc": 0,
+          "wall": 0.934,
+          "jobs": 0,
+          "by_proc": {},
+          "cached_lines": [
+            "Read: Cached jobs: 0-99",
+            "Mid: Cached jobs: 0-99",
+            "Side: Cached jobs: 0-99",
+            "Agg: Cached jobs: 0"
+          ]
+        }
+      ],
+      "warm_median": 0.934
+    }
+  },
+  "warm_fit_fixed_s": 0.927,
+  "warm_fit_ms_per_job": 0.02,
+  "v123_idle_control": {
+    "scaling": {
+      "n100": {
+        "tag": "v123_n100",
+        "rc": 0,
+        "wall": 18.196,
+        "run_sec": 14.078,
+        "marker_lines": 202,
+        "obs": "jobs=100 ends=100\nfirst_start=1796625109.671303 last_end=1796625118.272538 span=8.601s\npeak_concurrent_jobs=8\nmean_concurrent_jobs=0.60\nsum_job_durations=5.140s\njob_duration_s: min=0.0511 median=0.0514 max=0.0520\nstart_spread=8.550s  (first job start delayed by 0.000s after the earliest)"
+      },
+      "n500": {
+        "tag": "v123_n500",
+        "rc": 0,
+        "wall": 51.621,
+        "run_sec": 51.167,
+        "marker_lines": 1002,
+        "obs": "jobs=500 ends=500\nfirst_start=1796625123.920777 last_end=1796625174.063343 span=50.143s\npeak_concurrent_jobs=8\nmean_concurrent_jobs=0.51\nsum_job_durations=25.700s\njob_duration_s: min=0.0511 median=0.0514 max=0.0545\nstart_spread=50.091s  (first job start delayed by 0.000s after the earliest)"
+      }
+    },
+    "cache_cold": {
+      "tag": "v123_cold",
+      "rc": 0,
+      "wall": 38.082,
+      "jobs": 301,
+      "by_proc": {
+        "Read": 100,
+        "Mid": 100,
+        "Side": 100,
+        "Agg": 1
+      },
+      "cached_lines": []
+    },
+    "cache_warm": {
+      "tag": "v123_warm",
+      "rc": 0,
+      "wall": 1.285,
+      "jobs": 0,
+      "by_proc": {},
+      "cached_lines": [
+        "Read: Cached jobs: 0-99",
+        "Mid: Cached jobs: 0-99",
+        "Side: Cached jobs: 0-99",
+        "Agg: Cached jobs: 0"
+      ]
+    }
+  },
+  "loadavg_end": [
+    "0.37",
+    "0.65",
+    "0.60"
+  ]
+}

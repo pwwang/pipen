@@ -1,4 +1,30 @@
 {
+  "config": {
+    "root": "/mnt/f/E/hermes-workspace/pipen/bench",
+    "py": "/tmp/bench_v131/.venv/bin/python",
+    "smk": "/home/pwwang/bench/smk/bin/snakemake",
+    "out_root": "/tmp/bench_v131/out",
+    "work_root": "/tmp/bench_v131/work",
+    "nproc": "32",
+    "reps": "3",
+    "scaling_ns": "1,10,100,500",
+    "conc_n": "20",
+    "conc_forks": "1,2,4,MAX",
+    "cache_scope_n": "8",
+    "cache_timing_n": "100",
+    "cache_timing_reps": "1",
+    "sleep": "0.05",
+    "runinfo": "0",
+    "runinfo_install": "0",
+    "base_python": "python3",
+    "pipen_install": "pipen==1.2.3",
+    "pipen_runinfo_pkg": "pipen-runinfo",
+    "smk_install": "snakemake==9.27.0",
+    "pipen_repo": "/home/pwwang/github/pipen",
+    "archive": "",
+    "loglevel": "info",
+    "source": "/tmp/bench_v131/bench_v131.env"
+  },
   "per_job_table_pipen": [
     {
       "job_dir": "Read/0",
@@ -8,11 +34,11 @@
       "output_content": [
         "r-in0.txt=line0-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.374333",
+      "output_mtime": "2026-12-06T23:27:33.084598",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -25,11 +51,11 @@
       "output_content": [
         "r-in1.txt=line1-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.413769",
+      "output_mtime": "2026-12-06T23:27:33.090775",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -42,11 +68,11 @@
       "output_content": [
         "r-in2.txt=line2-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.408661",
+      "output_mtime": "2026-12-06T23:27:33.091712",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -59,11 +85,11 @@
       "output_content": [
         "r-in3.txt=line3-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.392649",
+      "output_mtime": "2026-12-06T23:27:33.084598",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -76,11 +102,11 @@
       "output_content": [
         "r-in4.txt=line3-v2"
       ],
-      "output_mtime": "2026-09-30T16:31:03.065456",
+      "output_mtime": "2026-12-06T23:27:37.553282",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": true,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -93,11 +119,11 @@
       "output_content": [
         "r-in5.txt=line5-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.402769",
+      "output_mtime": "2026-12-06T23:27:33.097134",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -110,11 +136,11 @@
       "output_content": [
         "r-in6.txt=line6-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.427871",
+      "output_mtime": "2026-12-06T23:27:33.098275",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -127,11 +153,11 @@
       "output_content": [
         "r-in7.txt=line7-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:52.423870",
+      "output_mtime": "2026-12-06T23:27:33.098275",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -144,12 +170,12 @@
       "output_content": [
         "m-r-in0.txt=B:line0-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.426493",
+      "output_mtime": "2026-12-06T23:27:38.624530",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -161,12 +187,12 @@
       "output_content": [
         "m-r-in1.txt=B:line1-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.434016",
+      "output_mtime": "2026-12-06T23:27:38.621068",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -178,12 +204,12 @@
       "output_content": [
         "m-r-in2.txt=B:line2-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.450644",
+      "output_mtime": "2026-12-06T23:27:38.625128",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -195,12 +221,12 @@
       "output_content": [
         "m-r-in3.txt=B:line3-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.459881",
+      "output_mtime": "2026-12-06T23:27:38.634841",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -212,12 +238,12 @@
       "output_content": [
         "m-r-in4.txt=B:line3-v2"
       ],
-      "output_mtime": "2026-09-30T16:31:13.478275",
+      "output_mtime": "2026-12-06T23:27:38.629334",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": true,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -229,12 +255,12 @@
       "output_content": [
         "m-r-in5.txt=B:line5-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.481123",
+      "output_mtime": "2026-12-06T23:27:38.633739",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -246,12 +272,12 @@
       "output_content": [
         "m-r-in6.txt=B:line6-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.441996",
+      "output_mtime": "2026-12-06T23:27:38.630625",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -263,12 +289,12 @@
       "output_content": [
         "m-r-in7.txt=B:line7-v1"
       ],
-      "output_mtime": "2026-09-30T16:31:13.467649",
+      "output_mtime": "2026-12-06T23:27:38.633003",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": false,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     },
@@ -280,11 +306,11 @@
       "output_content": [
         "s-r-in0.txt=A:line0-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.697529",
+      "output_mtime": "2026-12-06T23:27:33.368092",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -297,11 +323,11 @@
       "output_content": [
         "s-r-in1.txt=A:line1-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.740414",
+      "output_mtime": "2026-12-06T23:27:33.368092",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -314,11 +340,11 @@
       "output_content": [
         "s-r-in2.txt=A:line2-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.736544",
+      "output_mtime": "2026-12-06T23:27:33.379076",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -331,11 +357,11 @@
       "output_content": [
         "s-r-in3.txt=A:line3-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.708355",
+      "output_mtime": "2026-12-06T23:27:33.370923",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -348,11 +374,11 @@
       "output_content": [
         "s-r-in4.txt=A:line3-v2"
       ],
-      "output_mtime": "2026-09-30T16:31:08.221982",
+      "output_mtime": "2026-12-06T23:27:37.795120",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": true,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -365,11 +391,11 @@
       "output_content": [
         "s-r-in5.txt=A:line5-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.728412",
+      "output_mtime": "2026-12-06T23:27:33.379076",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -382,11 +408,11 @@
       "output_content": [
         "s-r-in6.txt=A:line6-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.714747",
+      "output_mtime": "2026-12-06T23:27:33.380489",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -399,11 +425,11 @@
       "output_content": [
         "s-r-in7.txt=A:line7-v1"
       ],
-      "output_mtime": "2026-09-30T16:30:56.688575",
+      "output_mtime": "2026-12-06T23:27:33.381396",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
+        "r3_input3_changed": false,
         "r4_mid_script_changed": false,
         "r5_rerun": false
       }
@@ -414,88 +440,139 @@
       "output_content": [],
       "output_mtime": "1969-12-31T17:00:00.000000",
       "reran_in_phase": {
-        "r1_cold": false,
+        "r1_cold": true,
         "r2_rerun": false,
-        "r3_input4_changed": false,
-        "r4_mid_script_changed": false,
+        "r3_input3_changed": true,
+        "r4_mid_script_changed": true,
         "r5_rerun": false
       }
     }
   ],
   "phase_executed_jobs": {
-    "r1_cold": [],
+    "r1_cold": [
+      "Read in0.txt",
+      "Read in3.txt",
+      "Read in1.txt",
+      "Read in2.txt",
+      "Read in4.txt",
+      "Read in5.txt",
+      "Read in7.txt",
+      "Read in6.txt",
+      "Mid r-in3.txt",
+      "Mid r-in2.txt",
+      "Mid r-in1.txt",
+      "Mid r-in5.txt",
+      "Mid r-in0.txt",
+      "Mid r-in6.txt",
+      "Mid r-in4.txt",
+      "Mid r-in7.txt",
+      "Side r-in1.txt",
+      "Side r-in0.txt",
+      "Side r-in3.txt",
+      "Side r-in4.txt",
+      "Side r-in2.txt",
+      "Side r-in5.txt",
+      "Side r-in6.txt",
+      "Side r-in7.txt",
+      "Agg agg"
+    ],
     "r2_rerun": [],
-    "r3_input4_changed": [],
-    "r4_mid_script_changed": [],
+    "r3_input3_changed": [
+      "Read in4.txt",
+      "Mid r-in4.txt",
+      "Side r-in4.txt",
+      "Agg agg"
+    ],
+    "r4_mid_script_changed": [
+      "Mid r-in1.txt",
+      "Mid r-in0.txt",
+      "Mid r-in2.txt",
+      "Mid r-in4.txt",
+      "Mid r-in6.txt",
+      "Mid r-in7.txt",
+      "Mid r-in5.txt",
+      "Mid r-in3.txt",
+      "Agg agg"
+    ],
     "r5_rerun": []
   },
   "cache_freshness_proof": {
-    "modified_input_file": "/home/pwwang/bench/cache_inputs_small/in4.txt",
+    "modified_input_file": "/tmp/bench_v131/work/cache_inputs_small/in4.txt",
     "modified_input_content": "line3-v2\n",
     "untouched_input_example": {
-      "file": "/home/pwwang/bench/cache_inputs_small/in3.txt",
-      "content": "line3-v1\n"
+      "file": "/tmp/bench_v131/work/cache_inputs_small/in0.txt",
+      "content": "line0-v1\n"
     },
-    "note_on_modified_content": "the driver overwrote in4.txt with the literal string 'line3-v2' (hardcoded new-content string); in4.txt originally held 'line4-v1'. Only the fact that the content changed matters for the invalidation test.",
+    "note_on_modified_content": "the driver overwrites the modified input with the literal string 'line3-v2' (the same literal the archived run used); the original file held 'line<N>-v1'.  Only the fact that the content changed matters for the invalidation test.",
     "mid_branch_output_after_all_phases": {
       "in0.txt": {
         "produced_by": "Mid job 0",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/0/output/m-r-in0.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/0/output/m-r-in0.txt",
         "content": "B:line0-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in1.txt": {
         "produced_by": "Mid job 1",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/1/output/m-r-in1.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/1/output/m-r-in1.txt",
         "content": "B:line1-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in2.txt": {
         "produced_by": "Mid job 2",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/2/output/m-r-in2.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/2/output/m-r-in2.txt",
         "content": "B:line2-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in3.txt": {
         "produced_by": "Mid job 3",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/3/output/m-r-in3.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/3/output/m-r-in3.txt",
         "content": "B:line3-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in4.txt": {
         "produced_by": "Mid job 4",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/4/output/m-r-in4.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/4/output/m-r-in4.txt",
         "content": "B:line3-v2",
-        "branch_4_was_invalidated": true
+        "branch_was_invalidated": true
       },
       "in5.txt": {
         "produced_by": "Mid job 5",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/5/output/m-r-in5.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/5/output/m-r-in5.txt",
         "content": "B:line5-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in6.txt": {
         "produced_by": "Mid job 6",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/6/output/m-r-in6.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/6/output/m-r-in6.txt",
         "content": "B:line6-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       },
       "in7.txt": {
         "produced_by": "Mid job 7",
-        "output_file": "/home/pwwang/bench/wd_s5_scope/CachePipeline/Mid/7/output/m-r-in7.txt",
+        "output_file": "/tmp/bench_v131/work/wd_s5_scope/CachePipeline/Mid/7/output/m-r-in7.txt",
         "content": "B:line7-v1",
-        "branch_4_was_invalidated": false
+        "branch_was_invalidated": false
       }
     },
     "agg_exported_output": {
-      "/home/pwwang/bench/CachePipeline-output/Agg/agg.txt": {
-        "resolved": "/home/pwwang/bench/CachePipeline-output/Agg/agg.txt",
-        "mtime": "2026-09-30T16:32:02.840875",
-        "n_lines": 202,
-        "contains_line3_v2": false
+      "/tmp/bench_v131/work/CachePipeline-output/Agg/agg.txt": {
+        "resolved": "/tmp/bench_v131/work/CachePipeline-output/Agg/agg.txt",
+        "mtime": "2026-12-06T23:27:45.245193",
+        "n_lines": 202
+      },
+      "/tmp/bench_v131/work/DagPipeline-output/Agg/agg.txt": {
+        "resolved": "/tmp/bench_v131/work/DagPipeline-output/Agg/agg.txt",
+        "mtime": "2026-12-06T23:28:33.958654",
+        "n_lines": 20
+      },
+      "/tmp/bench_v131/work/smkw_s5_scope/agg.txt": {
+        "resolved": "/tmp/bench_v131/work/smkw_s5_scope/agg.txt",
+        "mtime": "2026-12-06T23:29:36.215494",
+        "n_lines": 18
       }
     },
-    "shared_export_caveat": "the Agg job's output dir is a symlink to <cwd>/CachePipeline-output/Agg, i.e. a single path shared by every run of a same-named pipeline in the same cwd; the later N=100 timing run overwrote this file, so the per-branch per-job outputs in the workdir are used as the freshness proof instead.",
-    "modified_value_propagated_to_mid_branch4": true
-  }
+    "shared_export_caveat": "the Agg job's output dir is a symlink to <cwd>/CachePipeline-output/Agg, i.e. a single path shared by every run of a same-named pipeline in the same cwd; a later run overwrites this file, so the per-branch per-job outputs in the workdir are used as the freshness proof instead.",
+    "modified_value_propagated_to_mid_branch": true
+  },
+  "unavailable": {}
 }
