@@ -64,7 +64,8 @@ in `bench/extra/` exists.
 
 ## Integrity
 
-`MANIFEST.txt` lists every file with its size and SHA-256 — 704 files, 6782942 bytes.
+`MANIFEST.txt` lists every deposited file except itself and this README, with its size and
+SHA-256 — 704 files, 6681410 bytes.
 
 ## Licence
 
