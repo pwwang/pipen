@@ -7,7 +7,6 @@
 # pyright: reportGeneralTypeIssues=false
 from __future__ import annotations
 
-import asyncio
 import inspect
 import logging
 from abc import ABC, ABCMeta
@@ -24,11 +23,7 @@ from typing import (
 )
 
 from diot import Diot
-from rich import box
-from rich.panel import Panel
-from varname import VarnameException, varname
 from panpath import PanPath
-from xqute import JobStatus, Xqute
 
 from .defaults import ProcInputType
 from .exceptions import (
@@ -38,8 +33,6 @@ from .exceptions import (
     PipenOrProcNameError,
 )
 from .pluginmgr import plugin
-from .scheduler import get_scheduler
-from .template import Template, get_template_engine
 from .utils import (
     brief_list,
     copy_dict,
@@ -58,10 +51,13 @@ from .utils import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
+    import asyncio
     from pathlib import Path
+    from xqute import Xqute
     from .pipen import Pipen
     from .scheduler import Scheduler
     from .progressbar import ProcPBar
+    from .template import Template
 
 
 class ProcMeta(ABCMeta):
@@ -282,6 +278,8 @@ class Proc(ABC, metaclass=ProcMeta):
             The new process class
         """
         if not name:
+            from varname import VarnameException, varname
+
             try:
                 name = varname()  # type: ignore
             except VarnameException as vexc:  # pragma: no cover
@@ -400,6 +398,8 @@ class Proc(ABC, metaclass=ProcMeta):
         # log the basic information
         self._log_info()
 
+        from .template import get_template_engine
+
         # template
         self.template = get_template_engine(
             self.template or self.pipeline.config.template
@@ -433,6 +433,8 @@ class Proc(ABC, metaclass=ProcMeta):
 
         if self.output_flatten is None:
             self.output_flatten = self.export and self.size == 1
+
+        from .scheduler import get_scheduler
 
         # scheduler
         self.scheduler: Type[Scheduler] = get_scheduler(  # type: ignore
@@ -473,6 +475,9 @@ class Proc(ABC, metaclass=ProcMeta):
 
     async def run(self) -> None:
         """Init all other properties and jobs"""
+        import asyncio
+        from xqute import Xqute
+
         scheduler_opts = copy_dict(self.pipeline.config.scheduler_opts or {}, -1)
         scheduler_opts = update_dict(
             scheduler_opts,
@@ -623,6 +628,8 @@ class Proc(ABC, metaclass=ProcMeta):
     @cached_property
     def succeeded(self) -> bool:
         """Check if the process is succeeded (all jobs succeeded)"""
+        from xqute import JobStatus
+
         # _status was updated by xqute
         return all(job._status == JobStatus.FINISHED for job in self.jobs)
 
@@ -753,6 +760,8 @@ class Proc(ABC, metaclass=ProcMeta):
 
     def _compute_output(self) -> Template | List[Template]:
         """Compute the output for jobs to render"""
+        from .template import Template
+
         output = self.__class__.output
         if not output or isinstance(self.output, Template):
             return self.output  # type: ignore[return-value]
@@ -795,6 +804,9 @@ class Proc(ABC, metaclass=ProcMeta):
 
     def _log_info(self):
         """Log some basic information of the process"""
+        from rich import box
+        from rich.panel import Panel
+
         title = (
             f"{self.__meta__['procgroup'].name}/{self.name}"
             if self.__meta__["procgroup"]

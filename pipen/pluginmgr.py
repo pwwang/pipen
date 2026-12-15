@@ -13,7 +13,6 @@ import os
 from typing import TYPE_CHECKING
 
 from simplug import Simplug, SimplugResult
-from xqute import JobStatus, Scheduler
 
 from .defaults import ProcOutputType
 from .utils import _is_local_path
@@ -21,7 +20,7 @@ from .utils import _is_local_path
 
 if TYPE_CHECKING:  # pragma: no cover
     import signal
-    from xqute import Xqute
+    from xqute import Scheduler, Xqute
     from .job import Job
     from .proc import Proc
     from .pipen import Pipen
@@ -371,6 +370,8 @@ class PipenMainPlugin:
         job.proc.pbar.update_job_submitted()
         job.proc.pbar.update_job_running()
         job.proc.pbar.update_job_succeeded(cached=True)
+        from xqute import JobStatus
+
         flush = True
         sf = job.status_file
         sf_p = getattr(sf, "path", sf)
@@ -413,6 +414,8 @@ class PipenMainPlugin:
                     output_exists = output_exists and (not is_empty)
 
             if not output_exists:
+                from xqute import JobStatus
+
                 await job.set_status(JobStatus.FAILED)
                 job.proc.pbar.update_job_failed()
                 try:
@@ -444,6 +447,8 @@ class PipenMainPlugin:
     @plugin.impl
     async def on_job_killed(job: Job):  # type: ignore[misc]
         """Update the status of a killed job"""
+        from xqute import JobStatus  # pragma: no cover
+
         # instead of FINISHED to force the whole pipeline to quit
         await job.set_status(JobStatus.FAILED)  # pragma: no cover
 

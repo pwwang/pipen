@@ -42,7 +42,6 @@ import simplug
 from panpath import PanPath, CloudPath
 from rich.console import Console
 from rich.logging import RichHandler as _RichHandler
-from rich.table import Table
 from rich.text import Text
 
 from .defaults import (
@@ -52,8 +51,6 @@ from .defaults import (
     LOGGER_NAME,
 )
 from .version import __version__
-
-from importlib import metadata as importlib_metadata
 
 if TYPE_CHECKING:  # pragma: no cover
     import pandas
@@ -478,6 +475,8 @@ def pipen_banner() -> RenderableType:
     Returns:
         The banner renderable
     """
+    from rich.table import Table
+
     table = Table(
         width=get_logpanel_width(),
         show_header=False,
@@ -675,6 +674,8 @@ def load_entrypoints(group: str) -> Iterable[Tuple[str, Any]]:  # pragma: no cov
     Returns:
         An iterable of tuples with name and the loaded object
     """
+    from importlib import metadata as importlib_metadata
+
     try:
         eps = importlib_metadata.entry_points(group=group)
     except TypeError:

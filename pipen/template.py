@@ -5,8 +5,6 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any, Mapping, Type
 
-from liquid import Liquid
-
 from .defaults import TEMPLATE_ENTRY_GROUP
 from .exceptions import NoSuchTemplateEngineError, WrongTemplateEngineTypeError
 from .utils import is_subclass, load_entrypoints
@@ -62,6 +60,8 @@ class TemplateLiquid(Template):
             envs: The env data
             **kwargs: Other arguments for Liquid
         """
+        from liquid import Liquid
+
         super().__init__(source)
         self.engine = Liquid(
             source,
