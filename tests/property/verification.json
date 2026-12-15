@@ -1,0 +1,220 @@
+{
+ "repo": "pipen",
+ "suite": {
+  "rc": 0,
+  "wall_s": 4.32,
+  "tail": "tests/property/test_utils_properties.py::test_load_pipeline_argv_restore_and_spec\n  /home/pwwang/github/pipen/.venv/lib/python3.9/site-packages/hypothesis/internal/conjecture/engine.py:424: HypothesisWarning: The recursion limit will not be reset, since it was changed during test execution.\n    raise\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================= slowest 5 durations ==============================\n2.13s call     tests/property/test_utils_properties.py::test_load_pipeline_argv_restore_and_spec\n0.21s call     tests/property/test_channel_properties.py::test_expand_dir_preserves_columns_and_order\n0.15s call     tests/property/test_utils_properties.py::test_update_dict_merge_semantics\n0.13s call     tests/property/test_pipen_proc_properties.py::test_proc_gc_output_sorted_by_index\n0.11s call     tests/property/test_utils_properties.py::test_load_pipeline_pipen_instance_kwargs\n23 passed, 2 warnings in 3.84s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_brief_list_order_invariant",
+   "pre_fix_commit": "daa9e9bbf6688463fe9d1ece1d5f80a47c56101e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_update_dict_merge_semantics",
+   "pre_fix_commit": "d81b6f3357af848da2dcabae79ea297c36d89130",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_mark_get_marked_meta_contract",
+   "pre_fix_commit": "34deb54f390f622cd713131bd7677914f5095ada",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_load_pipeline_argv_restore_and_spec",
+   "pre_fix_commit": "eace1356f1fe10edbc97c523b96d776f6c853d10",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_load_pipeline_pipen_instance_kwargs",
+   "pre_fix_commit": "3fde87c436424f57497dc004db9592c85eac5103",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_get_mtime_regular_and_char_devices",
+   "pre_fix_commit": "8f8a82a691abe86b19de0de24cb6458a0c2c907b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.5,
+   "tail": "E    +      where LocalPath('/dev/null') = PanPath('/dev/null')\nE    +        where '/dev/null' = os.devnull\nE   Falsifying example: test_get_mtime_regular_and_char_devices(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-489/test_get_mtime_regular_and_cha0'),\nE       contents=b'',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_utils_properties.py::test_get_mtime_regular_and_char_devices\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 4.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_fake_symlink_detection_and_mtime",
+   "pre_fix_commit": "f56e1a43ea3fec61362f65f1a6f6920c767bbcb4",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 7.3,
+   "tail": "he test always failed when commented parts were varied together.\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-490/test_fake_symlink_detection_an0'),\nE       prefix=b'pipen-symlink:',  # or any other generated value\nE       tail=b'',  # or any other generated value\nE       pad_size=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_utils_properties.py::test_fake_symlink_detection_and_mtime\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 6.91s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_utils_properties.py::test_desc_from_docstring_inheritance",
+   "pre_fix_commit": "25c3075d13d40a7ca858043dbca0d76c03e79977",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_set_data_wraps_str_and_bytes",
+   "pre_fix_commit": "08db202f3fa1fc7e805d23cf4f4a3637c11f486a",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_set_starts_validation_and_nesting",
+   "pre_fix_commit": "38b326fb67646da9d5777d82e33020f9c34db36e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_proc_name_resolution",
+   "pre_fix_commit": "af39c763d3133e2f50cda938f113529a90812ea3",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_proc_subclass_option_inheritance",
+   "pre_fix_commit": "3f7c633c154c67945314c54d9dca1284ed60422c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_proc_gc_output_sorted_by_index",
+   "pre_fix_commit": "e7f961879afcb56e83fa7bc5ced1c2431a62dd76",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_job_log_indicator_uses_proc_size",
+   "pre_fix_commit": "69fc4e701a2e94b4c4ce4d1e1275f2b4d7294957",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_proc_log_format_error_handling",
+   "pre_fix_commit": "a94c51a5ad0c701ff5afda9397255a871329a5ed",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 5.3,
+   "tail": "    |     args=[],  # or any other generated value\n    | )\n    | Explanation:\n    |     These lines were always and only run by failing examples:\n    |         /home/pwwang/github/.opt-run/property/wt/pipen/tests/property/test_pipen_proc_properties.py:304\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_pipen_proc_properties.py::test_proc_log_format_error_handling\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.83s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_job_prepare_no_script_calls_hook_with_output",
+   "pre_fix_commit": "266d955643e48dd6c00b5ef5fab0940170d5e867",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_pipen_setup_hook_runs_once_for_subclass_and_base",
+   "pre_fix_commit": "615fd3e3afa16a6432a6e80aeffc309ac9dbb51e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_procgroup_add_proc_no_duplicate_starts",
+   "pre_fix_commit": "eb42ff04be35556178db057ac3cb75032e7df7a6",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_pipen_proc_properties.py::test_template_engine_exception_name_and_lookup",
+   "pre_fix_commit": "c2bd5ff0e21b95458a363faedf1855f545d799e2",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_channel_properties.py::test_expand_dir_preserves_columns_and_order",
+   "pre_fix_commit": "a581093e33dc80bb3e2a07b44d065f493f65e883",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_scheduler_properties.py::test_gbatch_init_proc_export_dir_and_labels",
+   "pre_fix_commit": "afd7df31ed00976909b7886f8d05915e7dd06da0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 5.9,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       pipe_name='0',  # or any other generated value\nE       proc_name='0',  # or any other generated value\nE       bucket='0',  # or any other generated value\nE       prefix='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_scheduler_properties.py::test_gbatch_init_proc_export_dir_and_labels\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.18s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_scheduler_properties.py::test_scheduler_fs_shared_contract",
+   "pre_fix_commit": "6e5d44fe05b2c70e278e2d0d210c2031833a91a1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "../../wt/pipen/tests/property/test_scheduler_properties.py:84: in test_scheduler_fs_shared_contract\n    assert cls.fs_shared is fs_shared\nE   AttributeError: type object 'LocalScheduler' has no attribute 'fs_shared'\nE   Falsifying example: test_scheduler_fs_shared_contract(\nE       pair=('local', True),\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_scheduler_properties.py::test_scheduler_fs_shared_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_scheduler_properties.py::test_gbatch_init_proc_cleanup_does_not_mask_error",
+   "pre_fix_commit": "264a4fb01d176f2f3b59686c95c4b5913baa79b1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "E   assert [] == [True]\nE     \nE     Right contains one more item: True\nE     Use -v to get more diff\n------------------------------ Captured log call -------------------------------\nINFO     XQUTE:gbatch_scheduler.py:503 /Sched-gbatch Resolved transport: cli (explicit gcloud='gcloud').\n=========================== short test summary info ============================\nFAILED tests/property/test_scheduler_properties.py::test_gbatch_init_proc_cleanup_does_not_mask_error\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.08s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
