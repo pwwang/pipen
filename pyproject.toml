@@ -40,6 +40,7 @@ path = "pipen/version.py"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6,<7",
     "openpyxl>=3,<4",
     "pytest>=8,<9",
     "pytest-asyncio>=0.25,<0.26",
