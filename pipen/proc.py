@@ -51,7 +51,7 @@ from .utils import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-    import asyncio
+    import asyncio  # noqa: F401
     from pathlib import Path
     from xqute import Xqute
     from .pipen import Pipen
@@ -475,7 +475,7 @@ class Proc(ABC, metaclass=ProcMeta):
 
     async def run(self) -> None:
         """Init all other properties and jobs"""
-        import asyncio
+        import asyncio  # noqa: F811
         from xqute import Xqute
 
         scheduler_opts = copy_dict(self.pipeline.config.scheduler_opts or {}, -1)
