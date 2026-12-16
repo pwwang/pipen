@@ -3,16 +3,10 @@
 # pyright: reportOptionalMemberAccess=false
 from __future__ import annotations
 
-import asyncio
 from pathlib import Path
-from typing import Any, ClassVar, Iterable, List, Sequence, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Iterable, List, Sequence, Type
 
 from diot import Diot
-from rich import box
-from rich.panel import Panel
-from rich.text import Text
-from simpleconf import ProfileConfig
-from varname import varname, VarnameException
 from panpath import PanPath
 
 from .defaults import CONFIG, CONFIG_FILES
@@ -23,7 +17,6 @@ from .exceptions import (
 )
 from .pluginmgr import plugin
 from .proc import Proc
-from .progressbar import PipelinePBar
 from .utils import (
     copy_dict,
     desc_from_docstring,
@@ -33,6 +26,9 @@ from .utils import (
     logger,
     pipen_banner,
 )
+
+if TYPE_CHECKING:  # pragma: no cover
+    from .progressbar import PipelinePBar
 
 
 class Pipen:
@@ -85,6 +81,8 @@ class Pipen:
         elif self.__class__.name is not None:
             self.name = self.__class__.name
         else:
+            from varname import varname, VarnameException
+
             try:
                 self.name = varname()  # type: ignore
             except VarnameException:
@@ -230,6 +228,8 @@ class Pipen:
         Returns:
             True if the pipeline ends successfully else False
         """
+        import asyncio
+
         return asyncio.run(self.async_run(profile))
 
     def set_data(self, *args: Any, **kwargs: Any) -> Pipen:
@@ -333,6 +333,10 @@ class Pipen:
 
     def _log_pipeline_info(self) -> None:
         """Print the information of the pipeline"""
+        from rich import box
+        from rich.panel import Panel
+        from rich.text import Text
+
         logger.info("")
         # Pipeline line and description
         log_rich_renderable(
@@ -389,6 +393,8 @@ class Pipen:
         4. **kwargs from Pipen(..., **kwargs)
         5. Those defined in each Proc class
         """
+        from simpleconf import ProfileConfig
+
         # Then load the configurations from config files
         config = await ProfileConfig.a_load(
             {"default": self.config},
@@ -459,6 +465,8 @@ class Pipen:
                         "required processes?"
                     )
 
+        from .progressbar import PipelinePBar
+
         self.pbar = PipelinePBar(len(self.procs), self.name.upper())
 
 
@@ -520,6 +528,8 @@ def run(
     Returns:
         True if the pipeline ends successfully else False
     """
+    import asyncio
+
     return asyncio.run(
         async_run(
             name,
