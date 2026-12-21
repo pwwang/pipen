@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Invariants - pipen</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="//use.fontawesome.com/releases/v5.8.1/css/all.css" rel="stylesheet" />
+        <link href="//use.fontawesome.com/releases/v5.8.1/css/v4-shims.css" rel="stylesheet" />
+        <link href="../css/mkapi-common.css" rel="stylesheet" />
+        <link href="../assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Invariants";
+        var mkdocs_page_input_path = "invariants.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.configure({ ignoreUnescapedHTML: true }); hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../pipen.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="nav-scrollable-wrapper">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Overview</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorials/beginner/">Beginner Tutorial</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../defining-proc/">Defining a process</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../running/">Defining and running a pipeline</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to Guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../templating/">Templating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../channels/">Channels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../input-output/">Input and output</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../script/">Script</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../caching/">Caching</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud/">Cloud support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../error/">Error handling</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../configurations/">Configurations</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../plugin/">Plugins</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../scheduler/">Scheduler</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../proc-group/">Process group</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cli/">Command line interface</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="#">pipen</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen/">pipen</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.scheduler/">pipen.scheduler</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.utils/">pipen.utils</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.progressbar/">pipen.progressbar</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.job/">pipen.job</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.defaults/">pipen.defaults</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.procgroup/">pipen.procgroup</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.exceptions/">pipen.exceptions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.pluginmgr/">pipen.pluginmgr</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.version/">pipen.version</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.proc/">pipen.proc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.channel/">pipen.channel</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.template/">pipen.template</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.pipen/">pipen.pipen</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="#">pipen.cli</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.cli/">pipen.cli</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.cli.help/">pipen.cli.help</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.cli.plugins/">pipen.cli.plugins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.cli.profile/">pipen.cli.profile</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/pipen.cli.version/">pipen.cli.version</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../examples/">Examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../CHANGELOG/">Change Log</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING/">Contributing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../glossary/">Glossary</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">pipen</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Invariants</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/pwwang/pipen/blob/master/docs/invariants.md">Edit on pwwang/pipen</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="implicit-invariants-pipen">Implicit invariants — <code>pipen</code><a class="headerlink" href="#implicit-invariants-pipen" title="Permanent link">&para;</a></h2>
+<p>Scope: <code>pipen</code> core (commit from origin/master in the <code>invariants</code> worktree). Cached results, job signatures and <code>update_dict</code> are the shared substrate of every other package in the stack, so counterexamples here are flagged for the optimization task.</p>
+<p>Status legend: <strong>proven</strong> = step-by-step argument from cited lines (plus tests where noted); <strong>argued-only</strong> = argued from cited lines and/or a bounded hypothesis search, not a proof; <strong>counterexample found</strong> = minimized failing case saved as an <code>xfail</code> test in <code>tests/test_invariants.py</code>; <strong>unverified</strong> = not established.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Invariant</th>
+<th>Location</th>
+<th>Status</th>
+<th>Opt-relevant</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-1</td>
+<td><code>update_dict(parent, new, try_list=True)</code> must not mutate <code>parent</code> (docstring: 'make sure parent does not change')</td>
+<td><code>pipen/utils.py:245-318</code></td>
+<td>counterexample found</td>
+<td>YES — <code>pipen-args</code> calls this on parser defaults; any caching that assumes pure merge is invalidated</td>
+<td>Argument: line 278 shallow-copies the mapping, but for <code>try_list</code> lists lines 293 and 300 assign into <code>out[key][i]</code>, where <code>out[key]</code> is the same list object as <code>parent[key]</code>, so parent is mutated. Minimized reproducer fixed as <code>xfail</code> test <code>tests/test_invariants.py::test_update_dict_does_not_mutate_parent_lists</code> (<code>{'a': [{'b': 1}]}</code>, new <code>{'a': [{'c': 2}]}</code> mutates parent).</td>
+</tr>
+<tr>
+<td>INV-2</td>
+<td>A path's mtime reflects changes to the target of a symlink (so a changed symlinked input invalidates the job cache)</td>
+<td><code>pipen/utils.py:505-584; 587-648</code></td>
+<td>counterexample found</td>
+<td>YES — cache key completeness; job caching invalidates on input mtime</td>
+<td>Argument: in <code>_get_mtime_local</code> for <code>S_ISLNK</code> (513) the directory branch recurses (525-529) but when <code>dir_depth == 0 or not S_ISDIR</code> it returns <code>lst.st_mtime</code> (522-523), the link's own mtime; same for fake symlinks to files (564-565) and the cloud branch (639-641). Minimized reproducer: symlink to a regular file, modify target → <code>get_mtime(link, 1)</code> unchanged; <code>xfail</code> test <code>tests/test_invariants.py::test_get_mtime_detects_target_change_of_symlinked_file</code>. Existing test <code>tests/test_job.py::test_caching</code> covers the non-symlink case.</td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td><code>get_mtime(dir, depth&gt;=1)</code> equals the maximum mtime over all descendants up to <code>depth</code> (directory's own mtime is ignored when depth&gt;0)</td>
+<td><code>pipen/utils.py:534-584</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument by induction: base <code>dir_depth == 0</code> returns <code>lstat.st_mtime</code> (534-535); for a directory at depth d&gt;0 lines 580-584 take <code>max</code> over children evaluated at depth d-1, which is 0.0 for an empty dir. For symlinked directories the same recursion is used (525-529). Covered by passing test <code>tests/test_invariants.py::test_get_mtime_dir_is_max_descendant</code>.</td>
+</tr>
+<tr>
+<td>INV-4</td>
+<td>Re-preparing a job with unchanged rendered script does not rewrite <code>job.script</code> (preserving its mtime, which the cache signature compares against)</td>
+<td><code>pipen/job.py:188-240</code></td>
+<td>proven</td>
+<td>YES — script mtime is the cache invalidator (<code>_job_caching.py:186-196</code>)</td>
+<td>Argument: <code>prepare</code> reads the existing script (191-205); it writes only if the file does not exist (207-212) or <code>old_script != script</code> (213-240). If unchanged, no write occurs, so mtime stays older than the next signature's <code>ctime</code> and <code>_check_cached</code> passes. An optimization that rewrites the script unconditionally or changes its content formatting would silently invalidate every cache.</td>
+</tr>
+<tr>
+<td>INV-5</td>
+<td>The job signature's VAR inputs are compared by Python equality (<code>==</code>), not by type-strict serialization</td>
+<td><code>pipen/_job_caching.py:59-63, 97-104, 198-212</code></td>
+<td>argued-only</td>
+<td>YES — cache-key completeness; a cache keyed on <code>==</code>-equal values collides for <code>1</code>, <code>1.0</code>, <code>True</code></td>
+<td>Argument: <code>cache()</code> serializes <code>input_data[inkey] = self.input[inkey]</code> (63); <code>_check_cached</code> compares <code>sig_indata != self.input[inkey]</code> (203). TOML round-trip preserves bool/int/float distinct types, but Python <code>True == 1 == 1.0</code> makes the comparison succeed for different types. No user-visible stale output was reproduced because the rendered script (also written to disk and compared through mtime) changes for these values; remains a latent key-completeness hazard for any added memoization of rendered scripts. Marked argued-only.</td>
+</tr>
+<tr>
+<td>INV-6</td>
+<td>A job is reported cached only if <code>cache</code> is enabled, <code>rc == 0</code>, the signature types match, script is not newer than signature, every declared input is unchanged, and every declared FILE/DIR output exists</td>
+<td><code>pipen/_job_caching.py:134-358, 360-425</code></td>
+<td>proven</td>
+<td>YES — any faster cache check must preserve all clauses</td>
+<td>Argument: property <code>cached</code> (360-425) requires <code>proc_cache</code> truthy (373), <code>rc == 0</code> (391-396), <code>_check_cached()</code> true (420), and <code>force</code> recomputes signature (397-404). <code>_check_cached</code> returns False on type mismatch (161-184), newer script (188-196), any differing/missing/newer input (199-308), differing output or missing output (311-350); an exception in parsing also returns False (352-356). Line 88 compares <code>outval in (ProcOutputType.FILE, ProcInputType.DIR)</code>; both are plain strings ('file','dir') so <code>ProcOutputType.DIR</code> still matches ('dir') — not a bug. Existing tests: <code>tests/test_job.py::test_caching</code>, <code>::test_input_files_caching</code>, <code>::test_mixed_input_caching</code>.</td>
+</tr>
+<tr>
+<td>INV-7</td>
+<td><code>Template.render(None)</code> and <code>Template.render({})</code> are identical</td>
+<td><code>pipen/template.py:35-41</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: line 41 passes <code>data or {}</code> to <code>_render</code>, so both falsy values normalize to the same empty mapping. Also tested in <code>tests/test_template.py</code> (existing suite).</td>
+</tr>
+<tr>
+<td>INV-8</td>
+<td><code>mark()</code> metadata is not inherited by subclasses of <code>Proc</code>/<code>ProcGroup</code></td>
+<td><code>pipen/utils.py:748-768; pipen/proc.py:370; pipen/procgroup.py:92</code></td>
+<td>argued-only</td>
+<td>YES — plugins (annotate/deprecated/board) rely on per-class marks; caching marks across classes would be wrong</td>
+<td>Argument: for Proc subclasses <code>Proc.__init_subclass__</code> assigns a fresh <code>cls.__meta__ = {'procgroup': None}</code> (proc.py:370) and ProcGroup does the same (procgroup.py:92), so <code>getattr(cls, '__meta__', None)</code> in <code>mark</code> (762) is the subclass's own dict and does not touch the base. For arbitrary classes without that reset, <code>mark</code> on a subclass whose base has <code>__meta__</code> mutates the base dict (762-765) — marked argued-only because the documented contract only covers Proc/ProcGroup.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h3>
+<h4 id="inv-1">INV-1<a class="headerlink" href="#inv-1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>update_dict(parent, new, try_list=True)</code> must not mutate <code>parent</code> (docstring: 'make sure parent does not change')</li>
+<li>Location: <code>pipen/utils.py:245-318</code></li>
+<li>Status: <strong>counterexample found</strong></li>
+<li>Optimization relevance: YES — <code>pipen-args</code> calls this on parser defaults; any caching that assumes pure merge is invalidated</li>
+<li>Evidence: Argument: line 278 shallow-copies the mapping, but for <code>try_list</code> lists lines 293 and 300 assign into <code>out[key][i]</code>, where <code>out[key]</code> is the same list object as <code>parent[key]</code>, so parent is mutated. Minimized reproducer fixed as <code>xfail</code> test <code>tests/test_invariants.py::test_update_dict_does_not_mutate_parent_lists</code> (<code>{'a': [{'b': 1}]}</code>, new <code>{'a': [{'c': 2}]}</code> mutates parent).</li>
+</ul>
+<h4 id="inv-2">INV-2<a class="headerlink" href="#inv-2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: A path's mtime reflects changes to the target of a symlink (so a changed symlinked input invalidates the job cache)</li>
+<li>Location: <code>pipen/utils.py:505-584; 587-648</code></li>
+<li>Status: <strong>counterexample found</strong></li>
+<li>Optimization relevance: YES — cache key completeness; job caching invalidates on input mtime</li>
+<li>Evidence: Argument: in <code>_get_mtime_local</code> for <code>S_ISLNK</code> (513) the directory branch recurses (525-529) but when <code>dir_depth == 0 or not S_ISDIR</code> it returns <code>lst.st_mtime</code> (522-523), the link's own mtime; same for fake symlinks to files (564-565) and the cloud branch (639-641). Minimized reproducer: symlink to a regular file, modify target → <code>get_mtime(link, 1)</code> unchanged; <code>xfail</code> test <code>tests/test_invariants.py::test_get_mtime_detects_target_change_of_symlinked_file</code>. Existing test <code>tests/test_job.py::test_caching</code> covers the non-symlink case.</li>
+</ul>
+<h4 id="inv-3">INV-3<a class="headerlink" href="#inv-3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>get_mtime(dir, depth&gt;=1)</code> equals the maximum mtime over all descendants up to <code>depth</code> (directory's own mtime is ignored when depth&gt;0)</li>
+<li>Location: <code>pipen/utils.py:534-584</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument by induction: base <code>dir_depth == 0</code> returns <code>lstat.st_mtime</code> (534-535); for a directory at depth d&gt;0 lines 580-584 take <code>max</code> over children evaluated at depth d-1, which is 0.0 for an empty dir. For symlinked directories the same recursion is used (525-529). Covered by passing test <code>tests/test_invariants.py::test_get_mtime_dir_is_max_descendant</code>.</li>
+</ul>
+<h4 id="inv-4">INV-4<a class="headerlink" href="#inv-4" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: Re-preparing a job with unchanged rendered script does not rewrite <code>job.script</code> (preserving its mtime, which the cache signature compares against)</li>
+<li>Location: <code>pipen/job.py:188-240</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: YES — script mtime is the cache invalidator (<code>_job_caching.py:186-196</code>)</li>
+<li>Evidence: Argument: <code>prepare</code> reads the existing script (191-205); it writes only if the file does not exist (207-212) or <code>old_script != script</code> (213-240). If unchanged, no write occurs, so mtime stays older than the next signature's <code>ctime</code> and <code>_check_cached</code> passes. An optimization that rewrites the script unconditionally or changes its content formatting would silently invalidate every cache.</li>
+</ul>
+<h4 id="inv-5">INV-5<a class="headerlink" href="#inv-5" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: The job signature's VAR inputs are compared by Python equality (<code>==</code>), not by type-strict serialization</li>
+<li>Location: <code>pipen/_job_caching.py:59-63, 97-104, 198-212</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: YES — cache-key completeness; a cache keyed on <code>==</code>-equal values collides for <code>1</code>, <code>1.0</code>, <code>True</code></li>
+<li>Evidence: Argument: <code>cache()</code> serializes <code>input_data[inkey] = self.input[inkey]</code> (63); <code>_check_cached</code> compares <code>sig_indata != self.input[inkey]</code> (203). TOML round-trip preserves bool/int/float distinct types, but Python <code>True == 1 == 1.0</code> makes the comparison succeed for different types. No user-visible stale output was reproduced because the rendered script (also written to disk and compared through mtime) changes for these values; remains a latent key-completeness hazard for any added memoization of rendered scripts. Marked argued-only.</li>
+</ul>
+<h4 id="inv-6">INV-6<a class="headerlink" href="#inv-6" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: A job is reported cached only if <code>cache</code> is enabled, <code>rc == 0</code>, the signature types match, script is not newer than signature, every declared input is unchanged, and every declared FILE/DIR output exists</li>
+<li>Location: <code>pipen/_job_caching.py:134-358, 360-425</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: YES — any faster cache check must preserve all clauses</li>
+<li>Evidence: Argument: property <code>cached</code> (360-425) requires <code>proc_cache</code> truthy (373), <code>rc == 0</code> (391-396), <code>_check_cached()</code> true (420), and <code>force</code> recomputes signature (397-404). <code>_check_cached</code> returns False on type mismatch (161-184), newer script (188-196), any differing/missing/newer input (199-308), differing output or missing output (311-350); an exception in parsing also returns False (352-356). Line 88 compares <code>outval in (ProcOutputType.FILE, ProcInputType.DIR)</code>; both are plain strings ('file','dir') so <code>ProcOutputType.DIR</code> still matches ('dir') — not a bug. Existing tests: <code>tests/test_job.py::test_caching</code>, <code>::test_input_files_caching</code>, <code>::test_mixed_input_caching</code>.</li>
+</ul>
+<h4 id="inv-7">INV-7<a class="headerlink" href="#inv-7" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>Template.render(None)</code> and <code>Template.render({})</code> are identical</li>
+<li>Location: <code>pipen/template.py:35-41</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: line 41 passes <code>data or {}</code> to <code>_render</code>, so both falsy values normalize to the same empty mapping. Also tested in <code>tests/test_template.py</code> (existing suite).</li>
+</ul>
+<h4 id="inv-8">INV-8<a class="headerlink" href="#inv-8" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>mark()</code> metadata is not inherited by subclasses of <code>Proc</code>/<code>ProcGroup</code></li>
+<li>Location: <code>pipen/utils.py:748-768; pipen/proc.py:370; pipen/procgroup.py:92</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: YES — plugins (annotate/deprecated/board) rely on per-class marks; caching marks across classes would be wrong</li>
+<li>Evidence: Argument: for Proc subclasses <code>Proc.__init_subclass__</code> assigns a fresh <code>cls.__meta__ = {'procgroup': None}</code> (proc.py:370) and ProcGroup does the same (procgroup.py:92), so <code>getattr(cls, '__meta__', None)</code> in <code>mark</code> (762) is the subclass's own dict and does not touch the base. For arbitrary classes without that reset, <code>mark</code> on a subclass whose base has <code>__meta__</code> mutates the base dict (762-765) — marked argued-only because the documented contract only covers Proc/ProcGroup.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  <div class="footer-notes">
+    <a href="https://github.com/pwwang/pipen" title="Open repository in GitHub">Github Repo</a>
+    <div class="footer-sep"></div>Built with <a href="https://www.mkdocs.org/">MkDocs</a> using theme <a href="https://github.com/pwwang/mkdocs-rtd">mkdocs-rtd</a>.
+  </div>
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/version-select.js"></script>
+      <script src="../js/mkapi.js"></script>
+      <script src="../assets/script.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
